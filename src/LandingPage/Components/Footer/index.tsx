@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail, MapPin, Phone, ChevronRight } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone, ChevronRight, Building } from "lucide-react";
 import { FaTiktok } from "react-icons/fa";
 
 import { Link } from "react-router-dom";
@@ -18,6 +18,7 @@ const Footer = () => {
     { title: "Tentang Kami", path: "/legal/about" },
     { title: "Syarat & Ketentuan", path: "/legal/terms" },
     { title: "Kebijakan Privasi", path: "/legal/privacy" },
+    { title: "Kebijakan SMKI", path: "/legal/kebijakan-smki" },
     { title: "FAQ", path: "/legal/faq" },
     { title: "Hubungi Kami", path: "/legal/hubungi-kami" },
   ];
@@ -65,12 +66,13 @@ const Footer = () => {
 
             <p
               className="
-                mt-5
-                text-sm sm:text-base
-                text-red-100
-                leading-relaxed
-              ">
-              Membantu masyarakat menemukan dan membandingkan layanan pinjaman daring legal secara lebih aman, transparan, dan terpercaya.
+    mt-5
+    text-sm sm:text-base
+    text-red-100
+    leading-relaxed
+  ">
+              Membantu masyarakat menemukan dan membandingkan berbagai layanan keuangan legal—mulai dari Pindar (Pinjaman Daring), Kartu Kredit (CC), KTA, Multifinance, Leaseback BPKB, Paylater, hingga KPR—secara lebih aman, transparan, dan
+              terpercaya.
             </p>
 
             {/* SOCIAL */}
@@ -233,6 +235,23 @@ const Footer = () => {
                   <a href="https://wa.me/628134262738" target="_blank" rel="noopener noreferrer" className="text-red-100 text-sm break-all hover:underline">
                     +62 812-3456-7890
                   </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div
+                  className="
+      w-11 h-11
+      rounded-2xl
+      bg-white/10
+      flex items-center justify-center
+      shrink-0
+    ">
+                  <Building className="w-5 h-5" />
+                </div>
+
+                <div>
+                  <p className="font-semibold text-sm sm:text-base">PT. Pindar Untuk Semua (dalam proses sertifikasi OJK)</p>
                 </div>
               </div>
             </div>

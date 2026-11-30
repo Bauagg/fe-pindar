@@ -181,7 +181,7 @@ const MultiFinance = () => {
           </div>
         </div>
 
-        <FaqMultifinance className="mt-10" />
+        <FaqMultifinance className="max-w-7xl mx-auto mt-10" />
       </section>
     </div>
   );

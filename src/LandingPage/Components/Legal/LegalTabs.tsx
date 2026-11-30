@@ -22,6 +22,11 @@ const tabs = [
     label: "Kebijakan Privasi",
     icon: ShieldCheck,
   },
+  {
+    id: "kebijakan-smki",
+    label: "Kebijakan SMKI",
+    icon: ShieldCheck,
+  },
 
   {
     id: "hubungi-kami",

@@ -7,6 +7,7 @@ import AboutUs from "../../Components/Legal/AboutUs";
 import TermsCondition from "../../Components/Legal/TermsCondition";
 import PrivacyPolicy from "../../Components/Legal/PrivacyPolicy";
 import ContactUs from "../../Components/Legal/Contactus";
+import Smki from "../../Components/Legal/Smki";
 import FAQ from "../../Components/Legal/FAQ";
 
 const LegalPage = () => {
@@ -46,6 +47,8 @@ const LegalPage = () => {
             {activeTab === "terms" && <TermsCondition />}
 
             {activeTab === "privacy" && <PrivacyPolicy />}
+
+            {activeTab === "kebijakan-smki" && <Smki />}
 
             {activeTab === "faq" && <FAQ />}
 

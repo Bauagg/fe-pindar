@@ -421,7 +421,7 @@ const CreditCardDetail = () => {
           </div>
         </div>
 
-        <FaqKartuKredit className="mt-10" />
+        <FaqKartuKredit className="max-w-7xl mx-auto mt-10" />
 
         {/* TERMS */}
       </section>

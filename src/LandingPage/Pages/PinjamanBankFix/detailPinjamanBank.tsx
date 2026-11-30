@@ -167,7 +167,7 @@ const DetailPinjamanBank = () => {
             </div>
           </div>
         </div>
-        <FaqKta className="mt-10" />
+        <FaqKta className="max-w-7xl mx-auto mt-10" />
       </section>
 
       <Footer />

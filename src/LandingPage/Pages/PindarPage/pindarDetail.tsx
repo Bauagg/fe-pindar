@@ -544,7 +544,7 @@ const PindarDetail = () => {
           </div>
         </div>
 
-        <FaqPindar className="mt-10" />
+        <FaqPindar className="max-w-7xl mx-auto mt-10" />
       </section>
 
       <RedirectModal open={openRedirect} onClose={() => setOpenRedirect(false)} lenderName={data.lenderName} lenderImage={`${baseURL}/api${data.imageLink}`} redirectUrl={data.directLink} />
