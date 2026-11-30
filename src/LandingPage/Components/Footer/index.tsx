@@ -8,7 +8,7 @@ const Footer = () => {
     { title: "Beranda", path: "/" },
     { title: "Pindar", path: "/pindar" },
     { title: "Kartu Kredit", path: "/kartukredit" },
-    { title: "Pinjaman Bank", path: "/pinjaman-bank" },
+    { title: "KTA", path: "/pinjaman-bank" },
     { title: "Multifinance", path: "/multi-finance" },
     { title: "Paylater", path: "/paylater" },
     { title: "KPR", path: "/kpr" },

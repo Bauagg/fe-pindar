@@ -19,22 +19,25 @@ interface Draft {
   sort_order: string;
 }
 
-/** Field standar yang dibuat otomatis (lewat endpoint `fields` yang sudah ada). */
 interface DefaultField {
   label: string;
   is_required: boolean;
   hint?: string;
+  vehicleOnly?: boolean; // hanya untuk jaminan kendaraan (BPKB), tidak untuk SHM
 }
 
 const DEFAULT_FILE_FIELDS: DefaultField[] = [
   { label: "Foto KTP Customer", is_required: true },
   { label: "Foto KTP Pasangan", is_required: false, hint: "Jika sudah menikah" },
   { label: "Kartu Keluarga", is_required: true },
-  { label: "Foto BPKB", is_required: true },
-  { label: "Foto STNK Depan", is_required: true },
-  { label: "Foto STNK Belakang", is_required: true },
+  { label: "Foto BPKB", is_required: true, vehicleOnly: true },
+  { label: "Foto STNK Depan", is_required: true, vehicleOnly: true },
+  { label: "Foto STNK Belakang", is_required: true, vehicleOnly: true },
   { label: "Foto NPWP", is_required: true },
 ];
+
+/** Daftar dokumen standar sesuai jenis jaminan. */
+const defaultsFor = (isShm: boolean) => DEFAULT_FILE_FIELDS.filter((d) => !(isShm && d.vehicleOnly));
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
 const hintOf = (label: string) => DEFAULT_FILE_FIELDS.find((d) => norm(d.label) === norm(label))?.hint;
@@ -84,13 +87,14 @@ function ValueView({ f }: { f: FormField }) {
   }
   return f.value ? <p className="whitespace-pre-wrap text-sm font-semibold text-gray-800">{f.value}</p> : <span className="text-sm text-gray-400">Belum diisi</span>;
 }
-
 export default function FormFieldsPanel({ app, onChanged }: Props) {
-  // Semua field diperlakukan sama, urut berdasarkan sort_order
+  const isShm = !!app.asset?.is_shm;
+  const defaultFields = defaultsFor(isShm);
+
   const fields: FormField[] = [...(app.form_fields ?? [])].sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
 
   // Dokumen standar yang belum ada (dicocokkan lewat label)
-  const missingDefaults = DEFAULT_FILE_FIELDS.map((d, i) => ({ d, i })).filter(({ d }) => !fields.some((f) => norm(f.label) === norm(d.label)));
+  const missingDefaults = defaultFields.map((d, i) => ({ d, i })).filter(({ d }) => !fields.some((f) => norm(f.label) === norm(d.label)));
 
   // Seeding
   const seededFor = useRef<number | null>(null);
@@ -147,8 +151,7 @@ export default function FormFieldsPanel({ app, onChanged }: Props) {
       return;
     }
 
-    createDefaults(DEFAULT_FILE_FIELDS.map((d, i) => ({ d, i })));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    createDefaults(defaultFields.map((d, i) => ({ d, i }))); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [app.id]);
 
   const openNew = () => {

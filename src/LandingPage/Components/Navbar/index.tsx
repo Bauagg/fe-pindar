@@ -22,7 +22,7 @@ const Navbar = (): JSX.Element => {
     // { to: "/", icon: <FiHome size={20} />, label: "Beranda" },
     { to: "/pindar", icon: <FaMoneyBillWave size={20} />, label: "Pindar" },
     { to: "/kartukredit", icon: <FiCreditCard size={20} />, label: "Kartu Kredit" },
-    { to: "/pinjaman-bank", icon: <HiOutlineBanknotes size={20} />, label: "Pinjaman Bank" },
+    { to: "/pinjaman-bank", icon: <HiOutlineBanknotes size={20} />, label: "KTA" },
     { to: "/multi-finance", icon: <RiBankLine size={20} />, label: "Multifinance" },
     { to: "/paylater", icon: <Wallet size={20} />, label: "Paylater" },
     { to: "/kpr", icon: <HomeIcon size={20} />, label: "KPR" },
