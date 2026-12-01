@@ -1,4 +1,4 @@
-import { Building2, Wallet, CreditCard, Banknote, CarFront, HeartHandshake, ShieldCheck, Sparkles, CheckCircle2, AlertTriangle } from "lucide-react";
+import { Building2, Wallet, CreditCard, Banknote, CarFront, HeartHandshake, ShieldCheck, Sparkles, CheckCircle2, AlertTriangle, Home } from "lucide-react";
 
 const products = [
   {
@@ -20,6 +20,16 @@ const products = [
     icon: CarFront,
     title: "Multifinance & Leaseback BPKB",
     desc: "Informasi pembiayaan kendaraan dan fasilitas dana dengan jaminan BPKB.",
+  },
+  {
+    icon: Wallet,
+    title: "Paylater",
+    desc: "Informasi layanan beli sekarang bayar nanti, mulai dari limit, tenor, cicilan, hingga cara pengajuannya.",
+  },
+  {
+    icon: Home,
+    title: "KPR",
+    desc: "Informasi kredit pemilikan rumah, mulai dari syarat pengajuan, uang muka, bunga, hingga tenor cicilan.",
   },
 ];
 

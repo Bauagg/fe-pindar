@@ -9,6 +9,7 @@ import PrivacyPolicy from "../../Components/Legal/PrivacyPolicy";
 import ContactUs from "../../Components/Legal/Contactus";
 import Smki from "../../Components/Legal/Smki";
 import FAQ from "../../Components/Legal/FAQ";
+import Haki from "../../Components/Legal/Haki";
 
 const LegalPage = () => {
   const { tab } = useParams();
@@ -51,6 +52,7 @@ const LegalPage = () => {
             {activeTab === "kebijakan-smki" && <Smki />}
 
             {activeTab === "faq" && <FAQ />}
+            {activeTab === "haki" && <Haki />}
 
             {activeTab === "hubungi-kami" && <ContactUs />}
           </div>

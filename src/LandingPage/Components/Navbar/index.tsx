@@ -1,6 +1,6 @@
-import { JSX, useEffect, useState } from "react";
+import { JSX, useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { FiMenu, FiX, FiHome, FiCreditCard, FiSearch } from "react-icons/fi";
+import { FiMenu, FiX, FiHome, FiCreditCard, FiSearch, FiChevronDown } from "react-icons/fi";
 import { FaMoneyBillWave } from "react-icons/fa";
 import SearchPopup from "./SearchPopup";
 import { RiBankLine } from "react-icons/ri";
@@ -11,6 +11,21 @@ const Navbar = (): JSX.Element => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openSearch, setOpenSearch] = useState(false);
+  const legalScrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollDown, setCanScrollDown] = useState(false);
+
+  const checkScroll = () => {
+    const el = legalScrollRef.current;
+    if (!el) return;
+    setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+  };
+
+  // cek ulang saat menu mobile dibuka
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const t = setTimeout(checkScroll, 300);
+    return () => clearTimeout(t);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
@@ -29,11 +44,23 @@ const Navbar = (): JSX.Element => {
   ];
 
   const legalMenus = [
-    // { to: "/legal/terms", label: "Syarat & Ketentuan" },
-    // { to: "/legal/privacy", label: "Kebijakan Privasi" },
+    // { to: "/legal/kebijakan-skmi", label: "Kebijakan SKMI" },
+    { to: "/legal/about", label: "Tentang Kami" },
+
+    // { to: "/legal/faq", label: "FAQ" },
+    { to: "/legal/terms", label: "Syarat & Ketentuan" },
+    { to: "/legal/privacy", label: "Kebijakan Privasi" },
+    { to: "/legal/hubungi-kami", label: "Hubungi Kami" },
+  ];
+
+  const legalMenusMobile = [
+    { to: "/legal/terms", label: "Syarat & Ketentuan" },
+    { to: "/legal/privacy", label: "Kebijakan Privasi" },
+    { to: "/legal/kebijakan-skmi", label: "Kebijakan SKMI" },
     { to: "/legal/about", label: "Tentang Kami" },
     { to: "/legal/hubungi-kami", label: "Hubungi Kami" },
     { to: "/legal/faq", label: "FAQ" },
+    { to: "/legal/haki", label: "HAKI" },
   ];
 
   return (
@@ -44,7 +71,6 @@ const Navbar = (): JSX.Element => {
         }`}>
         {/* LEFT */}
         <div className="relative z-10 flex items-center gap-3 w-full lg:w-auto">
-          {/* LOGO */}
           <NavLink to="/">
             <div className="relative flex items-center justify-center w-14 h-14 rounded-2xl bg-gray-900/80 backdrop-blur-md border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)] overflow-hidden">
               {/* GLOW */}
@@ -54,7 +80,6 @@ const Navbar = (): JSX.Element => {
             </div>
           </NavLink>
 
-          {/* SEARCH */}
           <button
             onClick={() => setOpenSearch(true)}
             className="flex items-center gap-3 w-full lg:w-[380px] px-4 py-3 rounded-full bg-white/95 text-gray-500 text-sm shadow-xl border border-white/40 hover:bg-white transition-all duration-300">
@@ -63,7 +88,7 @@ const Navbar = (): JSX.Element => {
           </button>
         </div>
 
-        <div className="relative z-10 hidden lg:flex items-center gap-4 text-white mx-8">
+        {/* <div className="relative z-10 hidden lg:flex items-center gap-4 text-white mx-8">
           {menuItems.map((item, index) => (
             <NavLink
               key={index}
@@ -79,7 +104,7 @@ const Navbar = (): JSX.Element => {
               </span>
             </NavLink>
           ))}
-        </div>
+        </div> */}
 
         <div className="relative z-10 hidden lg:flex items-center gap-3">
           {legalMenus.map((item, index) => (
@@ -119,18 +144,28 @@ const Navbar = (): JSX.Element => {
           </div>
 
           <div className="bg-white/15 backdrop-blur-md rounded-[2rem] p-5 border border-white/20 shadow-2xl">
-            <p className="text-white/80 text-sm font-semibold mb-4">Informasi Legal</p>
+            <p className="text-white/80 text-sm font-semibold mb-4">Informasi</p>
 
-            <div className="flex flex-col gap-3">
-              {legalMenus.map((item, index) => (
-                <NavLink
-                  key={index}
-                  to={item.to}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={({ isActive }) => `px-5 py-4 rounded-2xl font-semibold transition-all duration-300 ${isActive ? "bg-white text-red-500 shadow-lg" : "bg-white/10 hover:bg-white hover:text-red-500"}`}>
-                  {item.label}
-                </NavLink>
-              ))}
+            <div className="relative">
+              <div ref={legalScrollRef} onScroll={checkScroll} className="flex flex-col gap-3 max-h-52 overflow-y-auto pr-1 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.5)_transparent]">
+                {legalMenusMobile.map((item, index) => (
+                  <NavLink
+                    key={index}
+                    to={item.to}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={({ isActive }) => `px-5 py-4 rounded-2xl font-semibold transition-all duration-300 ${isActive ? "bg-white text-red-500 shadow-lg" : "bg-white/10 hover:bg-white hover:text-red-500"}`}>
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+
+              {/* PENANDA BISA SCROLL */}
+              <div
+                className={`pointer-events-none absolute bottom-0 left-0 right-0 h-14 rounded-b-2xl bg-gradient-to-t from-red-700 to-transparent flex items-end justify-center pb-1 transition-opacity duration-300 ${
+                  canScrollDown ? "opacity-100" : "opacity-0"
+                }`}>
+                <FiChevronDown size={22} className="text-white animate-bounce" />
+              </div>
             </div>
           </div>
         </div>

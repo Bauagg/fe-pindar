@@ -20,6 +20,7 @@ const Footer = () => {
     { title: "Kebijakan Privasi", path: "/legal/privacy" },
     { title: "Kebijakan SMKI", path: "/legal/kebijakan-smki" },
     { title: "FAQ", path: "/legal/faq" },
+    { title: "HAKI", path: "/legal/haki" },
     { title: "Hubungi Kami", path: "/legal/hubungi-kami" },
   ];
 
@@ -233,7 +234,7 @@ const Footer = () => {
                   <p className="font-semibold text-sm sm:text-base">Nomor Telepon</p>
 
                   <a href="https://wa.me/628134262738" target="_blank" rel="noopener noreferrer" className="text-red-100 text-sm break-all hover:underline">
-                    +62 812-3456-7890
+                    +62 813-4262-738
                   </a>
                 </div>
               </div>
