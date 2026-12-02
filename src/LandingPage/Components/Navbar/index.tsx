@@ -1,6 +1,6 @@
 import { JSX, useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
-import { FiMenu, FiX, FiHome, FiCreditCard, FiSearch, FiChevronDown } from "react-icons/fi";
+import { NavLink, useLocation } from "react-router-dom";
+import { FiMenu, FiX, FiCreditCard, FiSearch, FiChevronDown } from "react-icons/fi";
 import { FaMoneyBillWave } from "react-icons/fa";
 import SearchPopup from "./SearchPopup";
 import { RiBankLine } from "react-icons/ri";
@@ -8,11 +8,19 @@ import { HiOutlineBanknotes } from "react-icons/hi2";
 import { HomeIcon, Wallet } from "lucide-react";
 
 const Navbar = (): JSX.Element => {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isPastHero, setIsPastHero] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openSearch, setOpenSearch] = useState(false);
   const legalScrollRef = useRef<HTMLDivElement>(null);
   const [canScrollDown, setCanScrollDown] = useState(false);
+
+  // Icon desktop tampil jika BUKAN halaman utama,
+  // atau jika di halaman utama dan sudah scroll melewati section paling atas
+  const showDesktopIcons = !isHome || isPastHero;
 
   const checkScroll = () => {
     const el = legalScrollRef.current;
@@ -28,10 +36,17 @@ const Navbar = (): JSX.Element => {
   }, [isMenuOpen]);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+      // batas section paling atas (hero) = tinggi layar dikurangi tinggi navbar.
+      // Sesuaikan jika tinggi hero kamu berbeda.
+      setIsPastHero(window.scrollY > window.innerHeight - 100);
+    };
+
+    handleScroll(); // jalankan sekali saat mount / pindah halaman
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   const menuItems = [
     // { to: "/", icon: <FiHome size={20} />, label: "Beranda" },
@@ -44,13 +59,11 @@ const Navbar = (): JSX.Element => {
   ];
 
   const legalMenus = [
-    // { to: "/legal/kebijakan-skmi", label: "Kebijakan SKMI" },
     { to: "/legal/about", label: "Tentang Kami" },
-
     // { to: "/legal/faq", label: "FAQ" },
-    { to: "/legal/terms", label: "Syarat & Ketentuan" },
-    { to: "/legal/privacy", label: "Kebijakan Privasi" },
-    { to: "/legal/hubungi-kami", label: "Hubungi Kami" },
+    // { to: "/legal/terms", label: "Syarat & Ketentuan" },
+    // { to: "/legal/privacy", label: "Kebijakan Privasi" },
+    // { to: "/legal/hubungi-kami", label: "Hubungi Kami" },
   ];
 
   const legalMenusMobile = [
@@ -88,11 +101,15 @@ const Navbar = (): JSX.Element => {
           </button>
         </div>
 
-        {/* <div className="relative z-10 hidden lg:flex items-center gap-4 text-white mx-8">
+        {/* MENU ICON DESKTOP */}
+        <div
+          aria-hidden={!showDesktopIcons}
+          className={`relative z-10 hidden lg:flex items-center gap-4 text-white mx-8 transition-all duration-300 ${showDesktopIcons ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"}`}>
           {menuItems.map((item, index) => (
             <NavLink
               key={index}
               to={item.to}
+              tabIndex={showDesktopIcons ? 0 : -1}
               className={({ isActive }) =>
                 `group relative flex items-center justify-center w-12 h-12 rounded-2xl transition-all duration-300 border border-white/20 ${
                   isActive ? "bg-white text-red-500 shadow-lg scale-105" : "bg-white/15 hover:bg-white text-white hover:text-red-500 backdrop-blur-md hover:scale-105"
@@ -104,7 +121,7 @@ const Navbar = (): JSX.Element => {
               </span>
             </NavLink>
           ))}
-        </div> */}
+        </div>
 
         <div className="relative z-10 hidden lg:flex items-center gap-3">
           {legalMenus.map((item, index) => (
