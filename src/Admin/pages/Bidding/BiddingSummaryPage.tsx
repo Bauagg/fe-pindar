@@ -81,7 +81,7 @@ function Panel({ title, right, children }: { title: string; right?: React.ReactN
   );
 }
 
-export default function BiddingSummaryPage() {
+export default function BiddingSummaryPage({ hideHeader = false }: { hideHeader?: boolean }) {
   const [data, setData] = useState<Summary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -103,7 +103,7 @@ export default function BiddingSummaryPage() {
     load();
   }, [load]);
 
-  const header = (
+  const header = hideHeader ? null : (
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h1 className="text-2xl font-extrabold text-gray-900">Ringkasan bidding</h1>

@@ -202,8 +202,17 @@ function Sidebar({ onNavigate, brand }: { onNavigate?: () => void; brand: BrandT
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const [loggingOut, setLoggingOut] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
   const isRetailku = brand === "retailku";
   const roleKey = normalizeRole(roleName(user));
+
+  // Tutup modal konfirmasi logout dengan tombol Esc
+  useEffect(() => {
+    if (!confirmLogout) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setConfirmLogout(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [confirmLogout]);
 
   // Filter children secara rekursif sesuai role (dari API profile)
   const filterChildren = (children: NavChild[], inheritedRoles?: string[]): NavChild[] =>
@@ -296,6 +305,39 @@ function Sidebar({ onNavigate, brand }: { onNavigate?: () => void; brand: BrandT
         </div>
       )}
 
+      {/* Modal konfirmasi logout */}
+      {confirmLogout && !loggingOut && (
+        <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+          <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px]" onClick={() => setConfirmLogout(false)} />
+
+          <div className="relative w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
+            <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl ${theme.avatar}`}>
+              <LogOut className="h-6 w-6" />
+            </div>
+
+            <h3 id="logout-title" className="mt-4 text-lg font-extrabold text-gray-900">
+              Yakin ingin keluar?
+            </h3>
+            <p className="mt-1.5 text-sm font-medium text-gray-500">Sesi kamu akan diakhiri dan kamu perlu login lagi untuk masuk ke dashboard.</p>
+
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <button type="button" onClick={() => setConfirmLogout(false)} className="rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-bold text-gray-600 transition hover:bg-gray-200 focus-visible:outline focus-visible:outline-2">
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmLogout(false);
+                  handleLogout();
+                }}
+                className={`rounded-xl px-4 py-2.5 text-sm font-bold text-white transition focus-visible:outline focus-visible:outline-2 ${isRetailku ? "bg-sky-600 hover:bg-sky-700" : "bg-red-600 hover:bg-red-700"}`}>
+                Ya, keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Top accent */}
       <div className={`absolute left-0 right-0 top-0 h-1 bg-gradient-to-r ${theme.line}`} />
 
@@ -316,7 +358,7 @@ function Sidebar({ onNavigate, brand }: { onNavigate?: () => void; brand: BrandT
         </div>
 
         {/* Role badge */}
-        <div className="mt-4 flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+        {/* <div className="mt-4 flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
           <div className={`flex h-7 w-7 items-center justify-center rounded-lg ${isRetailku ? "bg-sky-100 text-sky-600" : "bg-red-100 text-red-600"}`}>
             <Sparkles className="h-3.5 w-3.5" />
           </div>
@@ -326,13 +368,13 @@ function Sidebar({ onNavigate, brand }: { onNavigate?: () => void; brand: BrandT
 
             <p className="truncate text-xs font-extrabold text-gray-700">{theme.badge}</p>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* =========================================
           NAVIGATION
       ========================================== */}
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3" aria-label="Menu utama">
+      <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3" aria-label="Menu utama">
         <p className="mb-3 px-3 text-[10px] font-extrabold uppercase tracking-[0.14em] text-gray-400">Main Menu</p>
 
         {visibleNav.map((item) => {
@@ -444,25 +486,36 @@ function Sidebar({ onNavigate, brand }: { onNavigate?: () => void; brand: BrandT
       {/* =========================================
           USER AREA
       ========================================== */}
-      <div className="border-t border-gray-100 p-3">
-        <div className="mb-2 rounded-2xl bg-gray-50 p-3">
-          <div className="flex items-center gap-3">
-            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-black ${theme.avatar}`}>{(user?.name || "A").charAt(0).toUpperCase()}</div>
+      <div className="shrink-0 border-t border-gray-100 p-3">
+        {/* Profil + logout dalam satu baris */}
+        <div className="flex items-center gap-3 rounded-2xl bg-gray-50 p-2.5">
+          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-black ${theme.avatar}`}>{(user?.name || "A").charAt(0).toUpperCase()}</div>
 
-            <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-sm font-extrabold text-gray-900">{user?.name || "Admin"}</p>
-
-              <p className="mt-1 truncate text-[11px] font-semibold text-gray-400">{roleName(user)}</p>
-            </div>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-sm font-extrabold text-gray-900">{user?.name || "Admin"}</p>
+            <p className="mt-0.5 truncate text-[11px] font-semibold text-gray-400">{roleName(user)}</p>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setConfirmLogout(true)}
+            aria-label="Keluar"
+            title="Keluar"
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-gray-500 ring-1 ring-gray-200 transition ${theme.logout} focus-visible:outline focus-visible:outline-2`}>
+            <LogOut className="h-4 w-4" />
+          </button>
         </div>
 
-        <button onClick={handleLogout} className={`group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-gray-500 transition ${theme.logout} focus-visible:outline focus-visible:outline-2`}>
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 transition group-hover:bg-white">
-            <LogOut className="h-4 w-4" />
-          </div>
-          Keluar
-        </button>
+        {/* Credit */}
+        <div className="mt-3 px-3 text-center leading-tight">
+          <p className="text-[11px] font-extrabold text-gray-700">Sistem CHD Pindar.id</p>
+          <p className="mt-1 text-[10px] font-semibold text-gray-400">
+            Customer Handling &amp; Bidding <span className="rounded-full bg-gray-100 px-1.5 py-0.5 font-bold text-gray-500">v1.0</span>
+          </p>
+          <p className="mt-1.5 text-[10px] font-medium text-gray-400">
+            Powered by <span className="font-bold text-gray-500">Jejak Digital Teknologi</span>
+          </p>
+        </div>
       </div>
     </div>
   );

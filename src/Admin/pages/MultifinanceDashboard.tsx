@@ -1,17 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Activity, ArrowDownRight, ArrowUpRight, BarChart3, Building2, CalendarDays, Car, CheckCircle2, Clock, CreditCard, Info, Landmark, Layers, Loader2, Minus, NotebookPen, Wallet, X, XCircle } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowUpRight, BarChart3, Building2, CalendarDays, Car, CheckCircle2, Clock, CreditCard, Database, Info, Landmark, Layers, Loader2, Minus, NotebookPen, Wallet, X, XCircle } from "lucide-react";
 import { api, errorMessage } from "../api";
 import { isFullAdmin, roleName, useAuth } from "../auth/AuthContext";
 import { SERVICES } from "../constants";
 import StatusBadge from "../components/StatusBadge";
+import BiddingSummaryPage from "./Bidding/BiddingSummaryPage";
 
 /* ------------------------------------------------------------------ */
 /* Tipe respons GET /dashboard                                         */
 /* ------------------------------------------------------------------ */
 
 type ProductKey = "pindar" | "multifinance" | "kartu_kredit" | "pinjaman_bank";
-type TabKey = "all" | ProductKey;
+type TabKey = "all" | "bidding" | ProductKey;
 
 type Summary = {
   total: number;
@@ -73,6 +74,7 @@ const TABS: { key: TabKey; label: string; icon: React.ElementType }[] = [
   { key: "multifinance", label: "Multi Finance", icon: Car },
   { key: "kartu_kredit", label: "Kartu Kredit", icon: CreditCard },
   { key: "pinjaman_bank", label: "Pinjaman Bank", icon: Landmark },
+  { key: "bidding", label: "Bidding", icon: Database },
 ];
 
 const PRODUCT_LABEL: Record<ProductKey, string> = {
@@ -499,9 +501,13 @@ export default function Dashboard() {
     };
   }, [roleFilter]);
 
-  // Admin/super admin => scope "all" (ada tab). Role partner => scope = produknya (tanpa tab).
   const isAll = data ? data.scope === "all" : isFullAdmin(user);
-  const activeKey: TabKey = data && data.scope !== "all" ? data.scope : tab;
+
+  // ganti baris activeKey yang lama
+  const activeKey: "all" | ProductKey = data && data.scope !== "all" ? data.scope : tab === "bidding" ? "all" : tab;
+
+  // tambah: tab bidding hanya bisa aktif untuk admin/super admin
+  const isBidding = isAll && tab === "bidding";
 
   const view: Stats | undefined = useMemo(() => {
     if (!data) return undefined;
@@ -538,8 +544,15 @@ export default function Dashboard() {
     <div>
       <h1 className="text-2xl font-extrabold text-gray-900">Halo, {user?.name?.split(" ")[0] || "Admin"}</h1>
       <p className="mt-1 text-sm text-gray-500">
-        Kamu masuk sebagai {roleName(user)}. Ini ringkasan pengajuan {scopeLabel}
-        {roleFilter ? ` (${partnerLabel})` : ""}.
+        Kamu masuk sebagai {roleName(user)}.{" "}
+        {isBidding ? (
+          "Ini ringkasan bidding."
+        ) : (
+          <>
+            Ini ringkasan pengajuan {scopeLabel}
+            {roleFilter ? ` (${partnerLabel})` : ""}.
+          </>
+        )}
       </p>
 
       {/* TAB PRODUK: hanya super_admin & admin */}
@@ -548,7 +561,7 @@ export default function Dashboard() {
           {TABS.map((t) => {
             const on = tab === t.key;
             const Icon = t.icon;
-            const total = t.key === "all" ? data?.overall.total : data?.products[t.key]?.total;
+            const total = t.key === "all" ? data?.overall.total : t.key === "bidding" ? undefined : data?.products[t.key]?.total;
 
             return (
               <button
@@ -569,181 +582,189 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* Chip filter partner */}
-      {roleFilter && (
-        <div className="mt-3">
-          <button type="button" onClick={() => setRoleFilter("")} className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100">
-            Partner: {partnerLabel}
-            <X className="h-3.5 w-3.5" />
-          </button>
+      {isBidding ? (
+        <div className="mt-6">
+          <BiddingSummaryPage hideHeader />
         </div>
-      )}
-
-      {error && (
-        <div role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
-          {error}
-        </div>
-      )}
-
-      {/* Pindar belum punya BE */}
-      {product && !product.available && (
-        <div className="mt-6 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-          <p className="text-sm font-semibold text-amber-800">Data Pindar belum terhubung. Angka di bawah akan terisi setelah integrasinya tersedia.</p>
-        </div>
-      )}
-
-      <div className={`transition-opacity ${loading && data ? "opacity-50" : ""}`}>
-        {/* Perbandingan periode */}
-        <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Perbandingan periode">
-          {view ? (
-            <>
-              <div className="rounded-2xl border border-gray-100 bg-gradient-to-br from-red-600 to-red-500 p-5 text-white">
-                <p className="text-sm font-semibold text-red-100">Total pengajuan</p>
-                <p className="mt-3 text-3xl font-extrabold">{num(view.total)}</p>
-                <p className="mt-1 text-xs font-semibold text-red-100">{roleFilter ? partnerLabel : scopeLabel}</p>
-              </div>
-              <CompareCard title="Hari ini" current={view.today} previous={view.yesterday} previousLabel="Kemarin" />
-              <CompareCard title="Minggu ini" current={view.this_week} previous={view.last_week} previousLabel="Minggu lalu" />
-              <CompareCard title="Bulan ini" current={view.this_month} previous={view.last_month} previousLabel="Bulan lalu" />
-            </>
-          ) : (
-            Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-[132px] animate-pulse rounded-2xl bg-gray-100" />)
+      ) : (
+        <>
+          {/* Chip filter partner */}
+          {roleFilter && (
+            <div className="mt-3">
+              <button type="button" onClick={() => setRoleFilter("")} className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100">
+                Partner: {partnerLabel}
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
           )}
-        </section>
 
-        {/* Ringkasan status */}
-        <section className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5" aria-label="Ringkasan status">
-          {STATUS_CARDS.map(({ key, label, icon: Icon, tone }) => (
-            <div key={key} className="rounded-2xl border border-gray-100 bg-white p-5">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${tone}`}>
-                <Icon className="h-5 w-5" />
-              </div>
-              <p className="mt-4 text-3xl font-extrabold text-gray-900">{view ? num(view.by_status?.[key] ?? 0) : <span className="inline-block h-8 w-10 animate-pulse rounded bg-gray-100" />}</p>
-              <p className="mt-1 text-sm font-semibold text-gray-500">{label}</p>
+          {error && (
+            <div role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+              {error}
             </div>
-          ))}
-        </section>
+          )}
 
-        {/* Grafik */}
-        {view && (
-          <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <Panel title="Tren 14 hari terakhir" icon={CalendarDays}>
-                <LineChart data={daily} />
-              </Panel>
+          {/* Pindar belum punya BE */}
+          {product && !product.available && (
+            <div className="mt-6 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <p className="text-sm font-semibold text-amber-800">Data Pindar belum terhubung. Angka di bawah akan terisi setelah integrasinya tersedia.</p>
             </div>
-            <Panel title="Distribusi status" icon={BarChart3}>
-              <Donut slices={slices} total={view.total} />
-            </Panel>
-            <div className="lg:col-span-2">
-              <Panel title="Pengajuan per bulan (6 bulan terakhir)" icon={BarChart3}>
-                <BarChart data={monthly} />
-              </Panel>
-            </div>
-            <Panel title={activeKey === "all" ? "Per produk" : DETAIL_TITLE[activeKey]} icon={Layers}>
-              <RankList items={breakdown} />
-            </Panel>
-          </div>
-        )}
+          )}
 
-        {/* Data per partner: hanya full admin, tanpa filter partner */}
-        {isAll && !roleFilter && partners.length > 0 && (
-          <section className="mt-6 rounded-2xl border border-gray-100 bg-white p-5" aria-label="Perbandingan partner">
-            <h2 className="mb-4 flex items-center gap-2 font-extrabold text-gray-900">
-              <Building2 className="h-4 w-4 text-red-600" />
-              Data per partner
-            </h2>
+          <div className={`transition-opacity ${loading && data ? "opacity-50" : ""}`}>
+            {/* Perbandingan periode */}
+            <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Perbandingan periode">
+              {view ? (
+                <>
+                  <div className="rounded-2xl border border-gray-100 bg-gradient-to-br from-red-600 to-red-500 p-5 text-white">
+                    <p className="text-sm font-semibold text-red-100">Total pengajuan</p>
+                    <p className="mt-3 text-3xl font-extrabold">{num(view.total)}</p>
+                    <p className="mt-1 text-xs font-semibold text-red-100">{roleFilter ? partnerLabel : scopeLabel}</p>
+                  </div>
+                  <CompareCard title="Hari ini" current={view.today} previous={view.yesterday} previousLabel="Kemarin" />
+                  <CompareCard title="Minggu ini" current={view.this_week} previous={view.last_week} previousLabel="Minggu lalu" />
+                  <CompareCard title="Bulan ini" current={view.this_month} previous={view.last_month} previousLabel="Bulan lalu" />
+                </>
+              ) : (
+                Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-[132px] animate-pulse rounded-2xl bg-gray-100" />)
+              )}
+            </section>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {partners.map((p) => (
-                <button
-                  key={p.role}
-                  type="button"
-                  onClick={() => setRoleFilter(p.role)}
-                  className="rounded-xl border border-gray-100 bg-gray-50/60 p-4 text-left transition hover:border-red-200 hover:bg-red-50/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-500">
-                  <p className="text-sm font-extrabold text-gray-900">{p.label}</p>
-                  {p.product && <p className="text-[11px] font-semibold text-gray-400">{PRODUCT_LABEL[p.product]}</p>}
-                  <p className="mt-2 text-2xl font-extrabold text-gray-900">{num(p.total)}</p>
-                  <p className="text-xs font-semibold text-gray-400">total pengajuan</p>
-
-                  <dl className="mt-3 space-y-1.5 text-xs">
-                    {(
-                      [
-                        ["Hari ini", p.today, p.yesterday],
-                        ["Minggu ini", p.this_week, p.last_week],
-                        ["Bulan ini", p.this_month, p.last_month],
-                      ] as [string, number, number][]
-                    ).map(([label, cur, prev]) => (
-                      <div key={label} className="flex items-center justify-between gap-2">
-                        <dt className="font-semibold text-gray-500">{label}</dt>
-                        <dd className="flex items-center gap-1.5 font-extrabold text-gray-800">
-                          {num(cur)}
-                          <Delta current={cur} previous={prev} />
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </button>
+            {/* Ringkasan status */}
+            <section className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5" aria-label="Ringkasan status">
+              {STATUS_CARDS.map(({ key, label, icon: Icon, tone }) => (
+                <div key={key} className="rounded-2xl border border-gray-100 bg-white p-5">
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${tone}`}>
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <p className="mt-4 text-3xl font-extrabold text-gray-900">{view ? num(view.by_status?.[key] ?? 0) : <span className="inline-block h-8 w-10 animate-pulse rounded bg-gray-100" />}</p>
+                  <p className="mt-1 text-sm font-semibold text-gray-500">{label}</p>
+                </div>
               ))}
-            </div>
-          </section>
-        )}
+            </section>
 
-        {/* Pengajuan terbaru */}
-        <section className="mt-6 rounded-2xl border border-gray-100 bg-white">
-          <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-            <h2 className="font-extrabold text-gray-900">Pengajuan terbaru</h2>
-            {listRoute && (
-              <Link to={listRoute} className="text-sm font-bold text-red-600 hover:text-red-700">
-                Lihat semua
-              </Link>
+            {/* Grafik */}
+            {view && (
+              <div className="mt-6 grid gap-4 lg:grid-cols-3">
+                <div className="lg:col-span-2">
+                  <Panel title="Tren 14 hari terakhir" icon={CalendarDays}>
+                    <LineChart data={daily} />
+                  </Panel>
+                </div>
+                <Panel title="Distribusi status" icon={BarChart3}>
+                  <Donut slices={slices} total={view.total} />
+                </Panel>
+                <div className="lg:col-span-2">
+                  <Panel title="Pengajuan per bulan (6 bulan terakhir)" icon={BarChart3}>
+                    <BarChart data={monthly} />
+                  </Panel>
+                </div>
+                <Panel title={activeKey === "all" ? "Per produk" : DETAIL_TITLE[activeKey]} icon={Layers}>
+                  <RankList items={breakdown} />
+                </Panel>
+              </div>
             )}
-          </div>
 
-          {loading && !data && !error ? (
-            <div className="flex justify-center py-12">
-              <Loader2 className="h-5 w-5 animate-spin text-red-600" />
-            </div>
-          ) : recent.length === 0 ? (
-            <p className="px-5 py-12 text-center text-sm text-gray-500">Belum ada pengajuan masuk. Pengajuan dari form user akan muncul di sini.</p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="text-xs font-bold text-gray-400">
-                  <tr>
-                    <th className="px-5 py-3">Pemohon</th>
-                    {activeKey === "all" && <th className="px-5 py-3">Produk</th>}
-                    <th className="px-5 py-3">Detail</th>
-                    <th className="px-5 py-3">Tanggal</th>
-                    <th className="px-5 py-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {recent.map((r) => (
-                    <tr key={`${r.product}-${r.id}`} className="hover:bg-gray-50/60">
-                      <td className="px-5 py-4">
-                        <p className="font-bold text-gray-900">{r.applicant_name}</p>
-                        <p className="text-xs text-gray-400">{r.application_number}</p>
-                      </td>
-                      {activeKey === "all" && (
-                        <td className="px-5 py-4">
-                          <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">{r.product_label}</span>
-                        </td>
-                      )}
-                      <td className="px-5 py-4 font-semibold text-gray-700">{r.product === "multifinance" ? (r.detail && SERVICES[r.detail]) || r.detail || "-" : r.detail || "-"}</td>
-                      <td className="px-5 py-4 text-gray-600">{fmtDate(r.created_at)}</td>
-                      <td className="px-5 py-4">
-                        <StatusBadge value={r.status} />
-                      </td>
-                    </tr>
+            {/* Data per partner: hanya full admin, tanpa filter partner */}
+            {isAll && !roleFilter && partners.length > 0 && (
+              <section className="mt-6 rounded-2xl border border-gray-100 bg-white p-5" aria-label="Perbandingan partner">
+                <h2 className="mb-4 flex items-center gap-2 font-extrabold text-gray-900">
+                  <Building2 className="h-4 w-4 text-red-600" />
+                  Data per partner
+                </h2>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  {partners.map((p) => (
+                    <button
+                      key={p.role}
+                      type="button"
+                      onClick={() => setRoleFilter(p.role)}
+                      className="rounded-xl border border-gray-100 bg-gray-50/60 p-4 text-left transition hover:border-red-200 hover:bg-red-50/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-500">
+                      <p className="text-sm font-extrabold text-gray-900">{p.label}</p>
+                      {p.product && <p className="text-[11px] font-semibold text-gray-400">{PRODUCT_LABEL[p.product]}</p>}
+                      <p className="mt-2 text-2xl font-extrabold text-gray-900">{num(p.total)}</p>
+                      <p className="text-xs font-semibold text-gray-400">total pengajuan</p>
+
+                      <dl className="mt-3 space-y-1.5 text-xs">
+                        {(
+                          [
+                            ["Hari ini", p.today, p.yesterday],
+                            ["Minggu ini", p.this_week, p.last_week],
+                            ["Bulan ini", p.this_month, p.last_month],
+                          ] as [string, number, number][]
+                        ).map(([label, cur, prev]) => (
+                          <div key={label} className="flex items-center justify-between gap-2">
+                            <dt className="font-semibold text-gray-500">{label}</dt>
+                            <dd className="flex items-center gap-1.5 font-extrabold text-gray-800">
+                              {num(cur)}
+                              <Delta current={cur} previous={prev} />
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </button>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      </div>
+                </div>
+              </section>
+            )}
+
+            {/* Pengajuan terbaru */}
+            <section className="mt-6 rounded-2xl border border-gray-100 bg-white">
+              <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+                <h2 className="font-extrabold text-gray-900">Pengajuan terbaru</h2>
+                {listRoute && (
+                  <Link to={listRoute} className="text-sm font-bold text-red-600 hover:text-red-700">
+                    Lihat semua
+                  </Link>
+                )}
+              </div>
+
+              {loading && !data && !error ? (
+                <div className="flex justify-center py-12">
+                  <Loader2 className="h-5 w-5 animate-spin text-red-600" />
+                </div>
+              ) : recent.length === 0 ? (
+                <p className="px-5 py-12 text-center text-sm text-gray-500">Belum ada pengajuan masuk. Pengajuan dari form user akan muncul di sini.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-left text-sm">
+                    <thead className="text-xs font-bold text-gray-400">
+                      <tr>
+                        <th className="px-5 py-3">Pemohon</th>
+                        {activeKey === "all" && <th className="px-5 py-3">Produk</th>}
+                        <th className="px-5 py-3">Detail</th>
+                        <th className="px-5 py-3">Tanggal</th>
+                        <th className="px-5 py-3">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-50">
+                      {recent.map((r) => (
+                        <tr key={`${r.product}-${r.id}`} className="hover:bg-gray-50/60">
+                          <td className="px-5 py-4">
+                            <p className="font-bold text-gray-900">{r.applicant_name}</p>
+                            <p className="text-xs text-gray-400">{r.application_number}</p>
+                          </td>
+                          {activeKey === "all" && (
+                            <td className="px-5 py-4">
+                              <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">{r.product_label}</span>
+                            </td>
+                          )}
+                          <td className="px-5 py-4 font-semibold text-gray-700">{r.product === "multifinance" ? (r.detail && SERVICES[r.detail]) || r.detail || "-" : r.detail || "-"}</td>
+                          <td className="px-5 py-4 text-gray-600">{fmtDate(r.created_at)}</td>
+                          <td className="px-5 py-4">
+                            <StatusBadge value={r.status} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          </div>
+        </>
+      )}
     </div>
   );
 }

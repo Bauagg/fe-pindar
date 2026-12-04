@@ -15,6 +15,7 @@ import RekomendasiMultifinance from "../Components/multifinance/RekomendasiMulti
 import BannerMultifinance from "../Components/Iklan/bannerMultifinance";
 import VideoPindar from "../Components/Iklan/VideoPindar";
 import KprSection from "../Components/Kpr/KprSection";
+import ChatAIPindar from "./ChatAIPindar/ChatAIPindar";
 
 const LandingPageUdin: React.FC = () => {
   return (
@@ -63,6 +64,7 @@ const LandingPageUdin: React.FC = () => {
             <EducationLanding />
           </div>
 
+          {/* <ChatAIPindar userInfo={{ province: "Bali", city: "Kab. Badung", cityId: "1" }} /> */}
           <Footer />
         </>
       </section>
