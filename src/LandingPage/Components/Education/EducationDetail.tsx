@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { CalendarDays, Eye, ArrowRight, BookOpen, ShieldAlert } from "lucide-react";
 
 import Navbar from "../../Components/Navbar";
+import Footer from "../Footer";
 
 interface ContentItem {
   id: string;
@@ -283,6 +284,8 @@ const EducationDetail = () => {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 };

@@ -8,6 +8,7 @@ import Navbars from "../../Components/Navbar/index";
 import KprSimulator from "./KprSimulator"; // sesuaikan path
 import { kprBanks } from "./kprBanks"; // sesuaikan path
 import { FaqKpr } from "../../Components/Legal/FAQ";
+import Footer from "../../Components/Footer";
 
 const FORM_PATH = "/kpr/form";
 
@@ -359,6 +360,8 @@ const Kpr = () => {
       <section className="px-4 lg:px-8 pb-16 sm:pb-24">
         <FaqKpr className="max-w-7xl mx-auto" />
       </section>
+
+      <Footer />
     </div>
   );
 };

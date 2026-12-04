@@ -7,6 +7,7 @@ import { ArrowRight, BadgeCheck, CircleCheck, Clock3, CreditCard, FileText, Info
 import Navbars from "../../Components/Navbar/index";
 import RedirectModal from "../../Components/Riderect/RiderectModal";
 import { FaqPindar } from "../../Components/Legal/FAQ";
+import Footer from "../../Components/Footer";
 
 interface DetailItem {
   id: string;
@@ -548,6 +549,8 @@ const PindarDetail = () => {
       </section>
 
       <RedirectModal open={openRedirect} onClose={() => setOpenRedirect(false)} lenderName={data.lenderName} lenderImage={`${baseURL}/api${data.imageLink}`} redirectUrl={data.directLink} />
+
+      <Footer />
     </div>
   );
 };

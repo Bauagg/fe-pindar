@@ -311,8 +311,8 @@ const ChatPindarPage = ({ userInfo }: Props) => {
               <ArrowLeft size={20} />
             </Link>
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white shadow-lg shadow-red-200">
-              <Bot size={25} />
+            <div className="relative h-11 w-11 shrink-0 rounded-2xl bg-gradient-to-br from-red-500 to-red-700 shadow-lg shadow-red-200">
+              <img src="/images/robot-pindar.png" alt="" aria-hidden="true" className="pointer-events-none absolute -top-5 left-1/2 h-[80px] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-md" />
             </div>
 
             <div>
@@ -361,8 +361,8 @@ const ChatPindarPage = ({ userInfo }: Props) => {
           <div className="flex-1 overflow-y-auto bg-[#fbfbfd] px-4 py-5 sm:px-6 sm:py-7">
             {messages.length === 0 ? (
               <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-center py-6">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[28px] bg-gradient-to-br from-red-500 to-red-700 text-white shadow-xl shadow-red-100">
-                  <Bot size={42} strokeWidth={1.6} />
+                <div className="relative mx-auto mt-4 h-20 w-20 rounded-[28px] bg-gradient-to-br from-red-500 to-red-700 shadow-xl shadow-red-100">
+                  <img src="/images/robot-pindar.png" alt="" aria-hidden="true" className="pointer-events-none absolute -top-9 left-1/2 h-[144px] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-lg" />
                 </div>
 
                 <div className="mt-6 text-center">
@@ -488,12 +488,10 @@ const ChatPindarPage = ({ userInfo }: Props) => {
 
         {/* SIDEBAR DESKTOP */}
         <aside className="hidden space-y-5 lg:block">
-          <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-red-500 via-red-600 to-red-800 p-6 text-white shadow-xl shadow-red-100">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
-              <Bot size={28} />
-            </div>
+          <div className="relative mt-10 rounded-3xl bg-gradient-to-br from-red-500 via-red-600 to-red-800 p-6 text-white shadow-xl shadow-red-100">
+            <img src="/images/robot-pindar.png" alt="" aria-hidden="true" className="pointer-events-none absolute -top-12 right-4 h-[170px] w-auto max-w-none object-contain drop-shadow-lg" />
 
-            <h3 className="mt-5 text-xl font-black">Kenalan dengan Halo Pindar</h3>
+            <h3 className="max-w-[50%] text-xl font-black">Kenalan dengan Halo Pindar</h3>
 
             <p className="mt-2 text-sm leading-relaxed text-white/80">Asisten virtual yang membantu kamu memahami berbagai layanan keuangan di Pindar.id.</p>
 

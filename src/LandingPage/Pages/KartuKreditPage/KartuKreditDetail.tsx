@@ -10,6 +10,7 @@ import RedirectModal from "../../Components/Riderect/RiderectModal";
 
 import { CreditCardDetail as CreditCardDetailType } from "../../../types/creditcard";
 import { FaqKartuKredit } from "../../Components/Legal/FAQ";
+import Footer from "../../Components/Footer";
 
 const CreditCardDetail = () => {
   const navigate = useNavigate();
@@ -427,6 +428,8 @@ const CreditCardDetail = () => {
       </section>
 
       <RedirectModal open={openRedirect} onClose={() => setOpenRedirect(false)} lenderName={data.title} lenderImage={`${baseURL}/api${data.imageLink}`} redirectUrl={data.redirectLink || "#"} />
+
+      <Footer />
     </div>
   );
 };

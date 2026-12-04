@@ -7,6 +7,7 @@ import { ArrowRight, BadgeCheck, Bike, Car, Clock3, FileText, Info, Landmark, Ne
 import Navbars from "../../Components/Navbar/index";
 import { multifinanceList } from "../../Components/multifinance/multifinanceData"; // sesuaikan path
 import { FaqMultifinance } from "../../Components/Legal/FAQ";
+import Footer from "../../Components/Footer";
 
 const layananList = [
   { value: "Jaminkan BPKB", desc: "Dana cepat dengan jaminan BPKB, kendaraan tetap dipakai.", icon: FileText },
@@ -183,6 +184,8 @@ const MultiFinance = () => {
 
         <FaqMultifinance className="max-w-7xl mx-auto mt-10" />
       </section>
+
+      <Footer />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { Bot, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const ChatPindarFloating = () => {
@@ -27,10 +27,12 @@ const ChatPindarFloating = () => {
       <div className="relative">
         <div className="absolute inset-0 rounded-full bg-red-500 blur-xl opacity-30 transition-opacity duration-300 group-hover:opacity-60" />
 
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white shadow-2xl transition-all duration-300 group-hover:scale-110 group-active:scale-95 sm:h-[68px] sm:w-[68px]">
-          <Bot size={32} strokeWidth={1.8} />
+        {/* Lingkaran merah (TANPA overflow-hidden supaya robot bisa keluar) */}
+        <div className="relative h-16 w-16 rounded-full border-4 border-white bg-gradient-to-br from-red-500 via-red-600 to-red-700 shadow-2xl transition-all duration-300 group-hover:scale-110 group-active:scale-95 sm:h-[68px] sm:w-[68px]">
+          {/* Robot nongol keluar dari lingkaran */}
+          <img src="/images/robot-pindar.png" alt="" aria-hidden="true" className="pointer-events-none absolute -bottom-4 left-1/2 h-[118px] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-lg" />
 
-          <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-yellow-400">
+          <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-yellow-400">
             <Sparkles size={10} className="text-red-700" />
           </span>
         </div>

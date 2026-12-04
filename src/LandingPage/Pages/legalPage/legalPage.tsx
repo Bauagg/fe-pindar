@@ -10,6 +10,7 @@ import ContactUs from "../../Components/Legal/Contactus";
 import Smki from "../../Components/Legal/Smki";
 import FAQ from "../../Components/Legal/FAQ";
 import Haki from "../../Components/Legal/Haki";
+import Footer from "../../Components/Footer";
 
 const LegalPage = () => {
   const { tab } = useParams();
@@ -58,6 +59,8 @@ const LegalPage = () => {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 };
