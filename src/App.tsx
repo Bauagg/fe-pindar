@@ -53,6 +53,7 @@ import BiddingClientsPage from "./Admin/pages/Bidding/BiddingClientsPage";
 import ClientBiddingApp from "./Admin/pages/Clients";
 import Kpr from "./LandingPage/Pages/Kpr/Kpr";
 import KprForm from "./LandingPage/Pages/Kpr/KprForm";
+import ChatPindarPage from "./LandingPage/Pages/ChatAIPindar/ChatPindarPage";
 
 // Deklarasi tipe fbq supaya TypeScript tidak error
 declare global {
@@ -111,6 +112,9 @@ const App = () => {
           <Route path="/education" element={<EducationList />} />
           <Route path="/education/:id" element={<EducationDetail />} />
           <Route path="/education/trending" element={<TrendingEducation />} />
+
+          {/* CHAT PINDAR */}
+          <Route path="/chat-pindar" element={<ChatPindarPage />} />
 
           {/* PINJAMAN BANK FIX */}
           <Route path="/pinjaman-bank" element={<ListPinjamanBank />} />
