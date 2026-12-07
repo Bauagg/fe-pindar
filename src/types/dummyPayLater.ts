@@ -13,6 +13,7 @@ export interface PayLater {
   keunggulan: string[];
   dokumenDibutuhkan: string[];
   imageLink: string;
+  linkUrl: string;
 }
 
 // Angka bersifat indikatif (limit, bunga, dan promo bisa berubah). Selalu cek aplikasi/situs resmi penyedia.
@@ -30,6 +31,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Bayar nanti 1 bulan tanpa bunga", "Aktivasi cepat dengan KTP", "Bisa dipakai di merchant QRIS", "Promo dan voucher untuk pengguna tertentu"],
     dokumenDibutuhkan: ["KTP Aktif", "Akun Shopee Terverifikasi", "Nomor HP Aktif", "Selfie Verifikasi"],
     imageLink: "/images/paylater/img1.png",
+    linkUrl: "https://shopee.co.id/m/spaylater",
   },
   {
     id: "2",
@@ -44,6 +46,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Terintegrasi dengan Gojek dan GoPay", "Bayar bulan depan tanpa bunga", "Limit bisa naik seiring riwayat pembayaran", "Bisa dipakai di merchant mitra"],
     dokumenDibutuhkan: ["KTP Aktif", "Akun Gojek Terverifikasi (GoPay Plus)", "Nomor HP Aktif", "Selfie Verifikasi"],
     imageLink: "/images/paylater/img2.png",
+    linkUrl: "https://gopay.co.id/gopaylaterr",
   },
   {
     id: "3",
@@ -58,6 +61,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Bayar 30 hari tanpa bunga", "Limit besar hingga Rp30 juta", "Tersedia di banyak merchant online dan offline", "Limit bisa naik dengan riwayat pembayaran baik"],
     dokumenDibutuhkan: ["KTP Aktif", "Selfie dengan KTP", "Data Pekerjaan dan Penghasilan", "Nomor HP dan Email Aktif"],
     imageLink: "/images/paylater/img3.png",
+    linkUrl: "https://kredivo.com",
   },
   {
     id: "4",
@@ -72,6 +76,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Populer untuk cicilan gadget dan elektronik", "Tersedia di banyak marketplace", "Pilihan tenor fleksibel", "Tersedia opsi syariah"],
     dokumenDibutuhkan: ["KTP Aktif", "Selfie dengan KTP", "Data Pekerjaan", "Nomor HP Aktif"],
     imageLink: "/images/paylater/img4.png",
+    linkUrl: "https://www.akulaku.com",
   },
   {
     id: "5",
@@ -86,6 +91,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Terintegrasi langsung dengan saldo OVO", "Bisa dipakai di Grab dan Tokopedia", "Proses pengajuan praktis lewat aplikasi", "Transaksi cepat dengan QRIS"],
     dokumenDibutuhkan: ["KTP Aktif", "Akun OVO Premier", "Nomor HP Aktif", "Selfie dengan KTP"],
     imageLink: "/images/paylater/ovo.png",
+    linkUrl: "https://www.ovo.id/paylater",
   },
   {
     id: "6",
@@ -100,6 +106,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Limit tinggi hingga Rp50 juta", "Cocok untuk kebutuhan perjalanan dan liburan", "Tersedia fitur Virtual Number untuk belanja online", "Banyak promo eksklusif Traveloka"],
     dokumenDibutuhkan: ["KTP Aktif", "Selfie Verifikasi", "Data Pribadi dan Pekerjaan", "Nomor HP Aktif"],
     imageLink: "/images/paylater/traveloka.png",
+    linkUrl: "https://www.traveloka.com/id-id/paylater",
   },
   {
     id: "7",
@@ -114,6 +121,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Bunga 0% untuk pembayaran bulan depan", "Bekerja sama dengan ribuan merchant offline", "Proses persetujuan cepat", "Berizin dan diawasi OJK"],
     dokumenDibutuhkan: ["KTP Aktif", "Selfie dengan KTP", "Informasi Pekerjaan", "Akun Internet Banking / BPJS (opsional)"],
     imageLink: "/images/paylater/indodana.png",
+    linkUrl: "https://indodana.com",
   },
   {
     id: "8",
@@ -128,6 +136,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Jaringan mitra toko offline sangat luas", "Sering menawarkan promo bunga 0%", "Tenor fleksibel untuk barang harga tinggi", "Pengajuan bisa dibantu sales di toko"],
     dokumenDibutuhkan: ["KTP Aktif", "Dokumen Pendukung (SIM/NPWP/BPJS)", "Selfie Verifikasi", "Nomor HP Aktif"],
     imageLink: "/images/paylater/homecredit.jpg",
+    linkUrl: "https://www.homecredit.co.id",
   },
   {
     id: "9",
@@ -142,6 +151,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Dikelola langsung oleh perbankan (BCA)", "Bunga kompetitif dan sering promo 0%", "Praktis digunakan di semua merchant QRIS", "Tagihan terintegrasi di aplikasi myBCA"],
     dokumenDibutuhkan: ["KTP Aktif", "Rekening BCA & BCA ID", "Tanda Tangan Digital", "Selfie Verifikasi"],
     imageLink: "/images/paylater/bca.png",
+    linkUrl: "https://www.bca.co.id",
   },
   {
     id: "10",
@@ -156,6 +166,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Bunga sangat rendah mulai 1,5% per bulan", "Terintegrasi langsung dengan rekening Mandiri", "Auto-debet otomatis saat jatuh tempo", "Bisa dipakai di semua merchant QRIS"],
     dokumenDibutuhkan: ["KTP Aktif", "Nasabah Bank Mandiri", "Aplikasi Livin' by Mandiri", "Selfie Verifikasi"],
     imageLink: "/images/paylater/mandiri.png",
+    linkUrl: "https://bankmandiri.co.id/livin",
   },
   {
     id: "11",
@@ -170,6 +181,7 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Bunga 0% untuk skema 3 kali bayar", "Banyak bekerja sama dengan brand fashion & beauty", "Bisa dipakai di toko offline maupun online", "Tanpa biaya tersembunyi jika bayar tepat waktu"],
     dokumenDibutuhkan: ["KTP Aktif", "Nomor HP Aktif", "Selfie Verifikasi", "Kartu Debit/Kredit untuk auto-debet"],
     imageLink: "/images/paylater/atome.png",
+    linkUrl: "https://www.atome.id",
   },
   {
     id: "12",
@@ -184,5 +196,6 @@ export const dummyPayLater: PayLater[] = [
     keunggulan: ["Skema cicilan fleksibel (bisa per 2 minggu)", "Terintegrasi penuh dengan ekosistem DANA", "Proses aktivasi mudah bagi pengguna aktif", "Dapat digunakan untuk bayar tagihan dan QRIS"],
     dokumenDibutuhkan: ["KTP Aktif", "Akun DANA Premium", "Nomor HP Aktif", "Selfie Verifikasi"],
     imageLink: "/images/paylater/dana.png",
+    linkUrl: "https://www.dana.id",
   },
 ];

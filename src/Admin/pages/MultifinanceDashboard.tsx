@@ -1,6 +1,29 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Activity, ArrowDownRight, ArrowUpRight, BarChart3, Building2, CalendarDays, Car, CheckCircle2, Clock, CreditCard, Database, Info, Landmark, Layers, Loader2, Minus, NotebookPen, Wallet, X, XCircle } from "lucide-react";
+import {
+  Activity,
+  ArrowDownRight,
+  ArrowUpRight,
+  Banknote,
+  BarChart3,
+  Building2,
+  CalendarDays,
+  Car,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  Database,
+  Home,
+  Info,
+  Landmark,
+  Layers,
+  Loader2,
+  Minus,
+  NotebookPen,
+  Wallet,
+  X,
+  XCircle,
+} from "lucide-react";
 import { api, errorMessage } from "../api";
 import { isFullAdmin, roleName, useAuth } from "../auth/AuthContext";
 import { SERVICES } from "../constants";
@@ -11,7 +34,7 @@ import BiddingSummaryPage from "./Bidding/BiddingSummaryPage";
 /* Tipe respons GET /dashboard                                         */
 /* ------------------------------------------------------------------ */
 
-type ProductKey = "pindar" | "multifinance" | "kartu_kredit" | "pinjaman_bank";
+type ProductKey = "pindar" | "multifinance" | "kartu_kredit" | "pinjaman_bank" | "paylater" | "kpr";
 type TabKey = "all" | "bidding" | ProductKey;
 
 type Summary = {
@@ -74,11 +97,15 @@ const TABS: { key: TabKey; label: string; icon: React.ElementType }[] = [
   { key: "multifinance", label: "Multi Finance", icon: Car },
   { key: "kartu_kredit", label: "Kartu Kredit", icon: CreditCard },
   { key: "pinjaman_bank", label: "Pinjaman Bank", icon: Landmark },
+  { key: "paylater", label: "Paylater", icon: Banknote },
+  { key: "kpr", label: "KPR", icon: Home },
   { key: "bidding", label: "Bidding", icon: Database },
 ];
 
 const PRODUCT_LABEL: Record<ProductKey, string> = {
   pindar: "Pindar",
+  paylater: "Paylater",
+  kpr: "KPR",
   multifinance: "Multi Finance",
   kartu_kredit: "Kartu Kredit",
   pinjaman_bank: "Pinjaman Bank",
@@ -86,10 +113,49 @@ const PRODUCT_LABEL: Record<ProductKey, string> = {
 
 const DETAIL_TITLE: Record<ProductKey, string> = {
   pindar: "Per layanan",
+  paylater: "Per layanan",
+  kpr: "Per layanan",
   multifinance: "Per layanan",
   kartu_kredit: "Per kartu",
   pinjaman_bank: "Per bank",
 };
+
+// produk yang belum punya BE: tampil angka 0 + banner "belum terhubung"
+const NOT_INTEGRATED: ProductKey[] = ["pindar", "paylater", "kpr"];
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+function emptyProduct(label: string): ProductStats {
+  const now = new Date();
+
+  const daily = Array.from({ length: 14 }, (_, i) => {
+    const d = new Date(now);
+    d.setDate(now.getDate() - (13 - i));
+    return { date: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`, count: 0 };
+  });
+
+  const monthly = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - (5 - i), 1);
+    return { month: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`, count: 0 };
+  });
+
+  return {
+    label,
+    available: false,
+    total: 0,
+    today: 0,
+    yesterday: 0,
+    this_week: 0,
+    last_week: 0,
+    this_month: 0,
+    last_month: 0,
+    by_status: {},
+    by_detail: [],
+    daily,
+    monthly,
+    recent: [],
+  };
+}
 
 // SESUAIKAN dengan route halaman daftar pengajuan masing-masing produk (Pindar belum ada)
 const LIST_ROUTE: Partial<Record<ProductKey, string>> = {
@@ -509,13 +575,16 @@ export default function Dashboard() {
   // tambah: tab bidding hanya bisa aktif untuk admin/super admin
   const isBidding = isAll && tab === "bidding";
 
+  const product = useMemo<ProductStats | undefined>(() => {
+    if (!data || activeKey === "all") return undefined;
+    return data.products[activeKey] ?? (NOT_INTEGRATED.includes(activeKey) ? emptyProduct(PRODUCT_LABEL[activeKey]) : undefined);
+  }, [data, activeKey]);
+
   const view: Stats | undefined = useMemo(() => {
     if (!data) return undefined;
     if (activeKey === "all") return data.overall;
-    return data.products[activeKey];
-  }, [data, activeKey]);
-
-  const product = activeKey !== "all" ? data?.products[activeKey] : undefined;
+    return product;
+  }, [data, activeKey, product]);
 
   const recent: RecentItem[] = activeKey === "all" ? data?.recent ?? [] : view?.recent ?? [];
 
@@ -557,7 +626,7 @@ export default function Dashboard() {
 
       {/* TAB PRODUK: hanya super_admin & admin */}
       {isAll && (
-        <div role="tablist" aria-label="Pilih produk" className="mt-6 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Pilih produk" className="mt-6 flex flex-nowrap gap-2 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TABS.map((t) => {
             const on = tab === t.key;
             const Icon = t.icon;
@@ -570,7 +639,7 @@ export default function Dashboard() {
                 role="tab"
                 aria-selected={on}
                 onClick={() => setTab(t.key)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-500 ${
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-500 ${
                   on ? "bg-red-600 text-white" : "bg-white text-gray-600 ring-1 ring-gray-200 hover:bg-gray-50"
                 }`}>
                 <Icon className="h-4 w-4" />
@@ -608,7 +677,7 @@ export default function Dashboard() {
           {product && !product.available && (
             <div className="mt-6 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
               <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-              <p className="text-sm font-semibold text-amber-800">Data Pindar belum terhubung. Angka di bawah akan terisi setelah integrasinya tersedia.</p>
+              <p className="text-sm font-semibold text-amber-800">Data {PRODUCT_LABEL[activeKey as ProductKey]} belum terhubung. Angka di bawah akan terisi setelah integrasinya tersedia.</p>
             </div>
           )}
 

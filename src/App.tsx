@@ -54,6 +54,8 @@ import ClientBiddingApp from "./Admin/pages/Clients";
 import Kpr from "./LandingPage/Pages/Kpr/Kpr";
 import KprForm from "./LandingPage/Pages/Kpr/KprForm";
 import ChatPindarPage from "./LandingPage/Pages/ChatAIPindar/ChatPindarPage";
+import KprEmpty from "./Admin/features/finance-apps/KprEmpty";
+import PaylaterEmpty from "./Admin/features/finance-apps/PaylaterEmpty";
 
 // Deklarasi tipe fbq supaya TypeScript tidak error
 declare global {
@@ -199,6 +201,22 @@ const App = () => {
               <Route path="bank-loan/mandiri-kta" element={<KtaMandiri />} />
               <Route path="bank-loan/mayapada-kta" element={<KtaMayapada />} />
               <Route path="bank-loan/ocbc-kta" element={<KtaOcbc />} />
+
+              {/* PAYLATER Empty*/}
+              <Route path="paylater/summary" element={<PaylaterEmpty title="Ringkasan Paylater" />} />
+              <Route path="paylater/applications" element={<PaylaterEmpty title="Nasabah Paylater" />} />
+              <Route path="paylater/all" element={<PaylaterEmpty title="Semua Pengajuan" />} />
+              <Route path="paylater/approved" element={<PaylaterEmpty title="Paylater Disetujui" />} />
+              <Route path="paylater/disbursement" element={<PaylaterEmpty title="Pencairan Paylater" />} />
+              <Route path="detail/paylater/:id" element={<PaylaterEmpty title="Detail Paylater" />} />
+
+              {/* KPR Empty*/}
+              <Route path="kpr/summary" element={<KprEmpty title="Ringkasan KPR" />} />
+              <Route path="kpr/applications" element={<KprEmpty title="Nasabah KPR" />} />
+              <Route path="kpr/all" element={<KprEmpty title="Semua Pengajuan" />} />
+              <Route path="kpr/approved" element={<KprEmpty title="KPR Disetujui" />} />
+              <Route path="kpr/disbursement" element={<KprEmpty title="Pencairan KPR" />} />
+              <Route path="detail/kpr/:id" element={<KprEmpty title="Detail Pindar" />} />
 
               {/* BIDDING DATA */}
               <Route path="/admin/bidding/summary" element={<BiddingSummaryPage />} />

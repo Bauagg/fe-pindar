@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
-import { ArrowRight, BarChart3, Building2, CheckCircle2, ChevronDown, CreditCard, Database, FileText, Landmark, LayoutDashboard, List, LogOut, Menu, Sparkles, X } from "lucide-react";
+import { ArrowRight, BarChart3, Building2, CheckCircle2, ChevronDown, CreditCard, Database, FileText, HomeIcon, Landmark, LayoutDashboard, List, LogOut, Menu, Sparkles, Wallet2, X } from "lucide-react";
 import { roleName, useAuth } from "../auth/AuthContext";
 import { ADMIN_LOGIN_PATH } from "../config";
 import { FaMoneyBill } from "react-icons/fa";
@@ -134,6 +134,30 @@ export const NAV: NavItem[] = [
           { to: "/admin/bank-loan/ocbc-kta", label: "OCBC", icon: Building2 },
         ],
       },
+    ],
+  },
+
+  {
+    label: "Paylater",
+    icon: Wallet2,
+    roles: FULL_ADMIN,
+    children: [
+      { to: "/admin/paylater/summary", label: "Summary", icon: BarChart3 },
+      { to: "/admin/paylater/applications", label: "Nasabah", icon: List },
+      { to: "/admin/paylater/approved", label: "Approved", icon: CheckCircle2 },
+      { to: "/admin/paylater/disbursement", label: "Disbursement", icon: FaMoneyBill },
+    ],
+  },
+
+  {
+    label: "KPR",
+    icon: HomeIcon,
+    roles: FULL_ADMIN,
+    children: [
+      { to: "/admin/kpr/summary", label: "Summary", icon: BarChart3 },
+      { to: "/admin/kpr/applications", label: "Nasabah", icon: List },
+      { to: "/admin/kpr/approved", label: "Approved", icon: CheckCircle2 },
+      { to: "/admin/kpr/disbursement", label: "Disbursement", icon: FaMoneyBill },
     ],
   },
 

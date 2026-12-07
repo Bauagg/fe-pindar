@@ -1,18 +1,20 @@
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { BadgeCheck, Building2, CalendarDays, CheckCircle2, FileText, Info, Percent, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, CalendarDays, CheckCircle2, FileText, Info, Percent, ShieldCheck, Wallet } from "lucide-react";
 // import { ArrowRight } from "lucide-react"; // aktifkan lagi bersama tombol "Ajukan Sekarang"
 
 import Navbars from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
 import { dummyPayLater } from "../../../types/dummyPayLater";
 import { FaqPaylater } from "../../Components/Legal/FAQ";
+import RedirectPopup from "../../Components/RedirectPopup";
 
 const DetailPayLater = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
   const data = dummyPayLater.find((item) => item.id === id);
-
+  const [showRedirect, setShowRedirect] = useState(false);
   if (!data) {
     return (
       <div className="min-h-screen bg-gray-50 font-signika">
@@ -73,10 +75,9 @@ const DetailPayLater = () => {
 
               <p className="mt-5 text-white/90 text-sm sm:text-base leading-relaxed max-w-xl">{data.deskripsi}</p>
 
-              {/* TOMBOL PENGAJUAN (belum dipakai, aktifkan kalau form PayLater sudah dibuat)
               <div className="mt-8">
                 <button
-                  onClick={() => navigate(`/paylaterform?paylater=${encodeURIComponent(data.nama)}`)}
+                  onClick={() => setShowRedirect(true)}
                   className="
                     px-7 py-4 rounded-2xl
                     bg-white text-red-600
@@ -90,7 +91,6 @@ const DetailPayLater = () => {
                   <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
-              */}
             </div>
 
             {/* RIGHT */}
@@ -204,6 +204,8 @@ const DetailPayLater = () => {
           Informasi limit, bunga, dan biaya bersifat indikatif dan dapat berubah sewaktu-waktu. Ketentuan resmi mengikuti penyedia layanan. Gunakan PayLater sesuai kemampuan bayar.
         </p>
       </section>
+
+      <RedirectPopup open={showRedirect} onClose={() => setShowRedirect(false)} nama={data.nama} imageLink={data.imageLink} url={data.linkUrl} />
 
       <Footer />
     </div>
