@@ -537,7 +537,10 @@ function Sidebar({ onNavigate, brand }: { onNavigate?: () => void; brand: BrandT
             Customer Handling &amp; Bidding <span className="rounded-full bg-gray-100 px-1.5 py-0.5 font-bold text-gray-500">v1.0</span>
           </p>
           <p className="mt-1.5 text-[10px] font-medium text-gray-400">
-            Powered by <span className="font-bold text-gray-500">Jejak Digital Teknologi</span>
+            Powered by{" "}
+            <a href="https://jejakdigitalteknologi.id/" target="_blank" rel="noopener noreferrer" className="font-bold text-gray-500 hover:text-gray-700 hover:underline transition-colors">
+              Jejak Digital Teknologi
+            </a>
           </p>
         </div>
       </div>

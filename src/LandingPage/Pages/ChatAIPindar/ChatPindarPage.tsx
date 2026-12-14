@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowLeft, Bot, Send, Sparkles, User, ShieldCheck, MessageCircle, Plus, ArrowUpRight, LoaderCircle } from "lucide-react";
+import { ArrowLeft, Bot, Send, Sparkles, User, ShieldCheck, MessageCircle, Plus, ArrowUpRight, LoaderCircle, CreditCard } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CHAT_URL = "https://multifinance.kopdesmerahputih.id/api/chat-pindar";
@@ -141,6 +141,20 @@ const RichText = ({ text }: { text: string }) => {
   return <div className="space-y-2.5">{blocks}</div>;
 };
 
+const ProductImage = ({ src, alt }: { src: string | null; alt: string }) => {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-500">
+        <CreditCard size={23} />
+      </div>
+    );
+  }
+
+  return <img src={src} alt={alt} onError={() => setFailed(true)} className="h-14 w-14 shrink-0 rounded-xl bg-gray-50 object-contain p-1" />;
+};
+
 const ProductCards = ({ products }: { products: ChatProduct[] }) => {
   if (!products.length) return null;
 
@@ -157,17 +171,10 @@ const ProductCards = ({ products }: { products: ChatProduct[] }) => {
         return (
           <div key={product.id ?? index} className="overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:border-red-200 hover:shadow-md">
             <div className="flex items-center gap-3 p-3">
-              {image ? (
-                <img src={image} alt={title} className="h-14 w-14 shrink-0 rounded-xl bg-gray-50 object-contain p-1" />
-              ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-500">
-                  <Sparkles size={23} />
-                </div>
-              )}
+              <ProductImage src={image} alt={title} />
 
               <div className="min-w-0 flex-1">
                 <p className="font-bold text-gray-800">{title}</p>
-
                 {description && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-500">{description}</p>}
               </div>
             </div>

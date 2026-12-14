@@ -670,6 +670,7 @@ import FloatingWaButton from "./floatingwabutton";
 import MultiFinanceFullForm from "./form-multifinanceFull";
 
 import Navbars from "../../Components/Navbar/index";
+import MultiFinanceFullFormTwo from "./form-multifinanceTwo";
 
 const MultiFinanceForm = () => {
   const navigate = useNavigate();
@@ -698,7 +699,7 @@ const MultiFinanceForm = () => {
             </div>
 
             {/* FORM LENGKAP */}
-            <MultiFinanceFullForm active onBackToSimple={() => navigate("/multi-finance")} />
+            <MultiFinanceFullFormTwo active onBackToSimple={() => navigate("/multi-finance")} />
           </div>
         </div>
       </section>
