@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 
 import Navbar from "../../Components/Navbar";
+import Seo from "../../Components/Seo";
 
 import LegalTabs from "../../Components/Legal/LegalTabs";
 import AboutUs from "../../Components/Legal/AboutUs";
@@ -11,6 +12,37 @@ import Smki from "../../Components/Legal/Smki";
 import FAQ from "../../Components/Legal/FAQ";
 import Haki from "../../Components/Legal/Haki";
 import Footer from "../../Components/Footer";
+
+const LEGAL_SEO: Record<string, { title: string; description: string }> = {
+  about: {
+    title: "Tentang Kami",
+    description: "Kenali Pindar Bank: visi, misi, dan komitmen kami menghadirkan layanan keuangan yang ringan, aman, dan mudah diakses dari satu platform.",
+  },
+  terms: {
+    title: "Syarat dan Ketentuan",
+    description: "Baca syarat dan ketentuan penggunaan layanan Pindar Bank sebelum memakai platform kami.",
+  },
+  privacy: {
+    title: "Kebijakan Privasi",
+    description: "Cara Pindar Bank mengumpulkan, menggunakan, dan melindungi data pribadi kamu.",
+  },
+  "kebijakan-smki": {
+    title: "Kebijakan SMKI",
+    description: "Kebijakan Sistem Manajemen Keamanan Informasi (SMKI) Pindar Bank untuk menjaga keamanan dan kerahasiaan data pengguna.",
+  },
+  faq: {
+    title: "FAQ: Pertanyaan yang Sering Diajukan",
+    description: "Jawaban atas pertanyaan umum seputar layanan Pindar Bank: pengajuan, persyaratan, keamanan data, dan cara menghubungi kami.",
+  },
+  haki: {
+    title: "Hak Kekayaan Intelektual (HAKI)",
+    description: "Informasi hak kekayaan intelektual Pindar Bank, termasuk merek, logo, dan konten di platform ini.",
+  },
+  "hubungi-kami": {
+    title: "Hubungi Kami",
+    description: "Punya pertanyaan atau butuh bantuan? Hubungi tim Pindar Bank lewat kontak resmi kami.",
+  },
+};
 
 const LegalPage = () => {
   const { tab } = useParams();
@@ -23,8 +55,13 @@ const LegalPage = () => {
     navigate(`/legal/${value}`);
   };
 
+  // Tab tidak dikenal: pakai SEO "about" tapi jangan diindeks
+  const seo = LEGAL_SEO[activeTab];
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
+      <Seo title={seo?.title ?? LEGAL_SEO.about.title} description={seo?.description ?? LEGAL_SEO.about.description} path={`/legal/${activeTab}`} noIndex={!seo} />
+
       <Navbar />
 
       <section className="relative overflow-hidden">

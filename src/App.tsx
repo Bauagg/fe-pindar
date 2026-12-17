@@ -56,6 +56,7 @@ import KprForm from "./LandingPage/Pages/Kpr/KprForm";
 import ChatPindarPage from "./LandingPage/Pages/ChatAIPindar/ChatPindarPage";
 import KprEmpty from "./Admin/features/finance-apps/KprEmpty";
 import PaylaterEmpty from "./Admin/features/finance-apps/PaylaterEmpty";
+import Seo from "./LandingPage/Components/Seo";
 
 // Deklarasi tipe fbq supaya TypeScript tidak error
 declare global {
@@ -94,11 +95,25 @@ const ScrollToTop = () => {
   return null;
 };
 
+// SEO untuk semua halaman dashboard & login (satu title, tidak diindeks)
+const DASHBOARD_PREFIXES = ["/admin", "/login", "/retailku", "/sinarmas-multifinance", "/cnaf", "/taf", "/moladin", "/client"];
+
+const DashboardSeo = () => {
+  const { pathname } = useLocation();
+
+  if (!DASHBOARD_PREFIXES.some((p) => pathname.startsWith(p))) return null;
+
+  const isLogin = pathname.endsWith("/login") || pathname.startsWith("/login");
+
+  return <Seo title={isLogin ? "Login Dashboard Pindar" : "Dashboard Pindar"} description="Dashboard internal Pindar Bank untuk mengelola pengajuan dan data nasabah." path={pathname} noIndex />;
+};
+
 const App = () => {
   return (
     <Router>
       <PixelRouteTracker />
       <ScrollToTop />
+      <DashboardSeo />
       <AuthProvider>
         <Routes>
           <Route path="/" element={<LandingPage />} />

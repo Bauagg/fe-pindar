@@ -3,10 +3,12 @@ import { FileText, ArrowUpRight } from "lucide-react";
 import Navbar from "../../Components/Navbar";
 import { dummyPinjamanBank } from "../../../types/dummyPinjamanBank";
 import Footer from "../../Components/Footer";
+import Seo from "../../Components/Seo";
 
 const ListPinjamanBank = () => {
   return (
     <>
+      <Seo title="Pinjaman Bank" description="Bandingkan pinjaman dari berbagai bank: bunga, tenor, dan plafon. Temukan pinjaman yang pas untuk kebutuhanmu." path="/pinjaman-bank" />
       <Navbar />
 
       <main className="bg-gradient-to-b from-white to-red-50/40 min-h-screen">

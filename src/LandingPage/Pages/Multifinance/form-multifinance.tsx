@@ -671,6 +671,7 @@ import MultiFinanceFullForm from "./form-multifinanceFull";
 
 import Navbars from "../../Components/Navbar/index";
 import MultiFinanceFullFormTwo from "./form-multifinanceTwo";
+import Seo from "../../Components/Seo";
 
 const MultiFinanceForm = () => {
   const navigate = useNavigate();
@@ -680,32 +681,36 @@ const MultiFinanceForm = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
-      <Navbars />
+    <>
+      <Seo title="Ajukan Multi Finance" description="Isi data diri dan pilih layanan: Jaminkan BPKB, Jaminkan SHM, Beli Kendaraan Second, atau Take Over. Tim kami hubungi kamu dalam 1x24 jam kerja." path="/multi-finance/form" />
 
-      <section className="px-4 lg:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24">
-        <div className="max-w-3xl mx-auto">
-          <button onClick={() => navigate("/multi-finance")} className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 mb-5 mt-24 sm:mt-16">
-            <ArrowLeft className="w-4 h-4" />
-            Kembali
-          </button>
+      <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
+        <Navbars />
 
-          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-gray-100 shadow-xl overflow-hidden">
-            {/* HEADER */}
-            <div className="bg-gradient-to-r from-red-600 via-red-500 to-red-700 px-5 sm:px-8 py-6 text-white">
-              <p className="font-bold uppercase text-xs sm:text-sm text-white/80">Pengajuan</p>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black">Formulir Pengajuan Dana Tunai</h2>
-              <p className="mt-1 text-sm text-white/90">Lengkapi data diri, data jaminan, dan dokumen pendukung dalam satu kali pengisian.</p>
+        <section className="px-4 lg:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24">
+          <div className="max-w-3xl mx-auto">
+            <button onClick={() => navigate("/multi-finance")} className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 mb-5 mt-24 sm:mt-16">
+              <ArrowLeft className="w-4 h-4" />
+              Kembali
+            </button>
+
+            <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-gray-100 shadow-xl overflow-hidden">
+              {/* HEADER */}
+              <div className="bg-gradient-to-r from-red-600 via-red-500 to-red-700 px-5 sm:px-8 py-6 text-white">
+                <p className="font-bold uppercase text-xs sm:text-sm text-white/80">Pengajuan</p>
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black">Formulir Pengajuan Dana Tunai</h2>
+                <p className="mt-1 text-sm text-white/90">Lengkapi data diri, data jaminan, dan dokumen pendukung dalam satu kali pengisian.</p>
+              </div>
+
+              {/* FORM LENGKAP */}
+              <MultiFinanceFullFormTwo active onBackToSimple={() => navigate("/multi-finance")} />
             </div>
-
-            {/* FORM LENGKAP */}
-            <MultiFinanceFullFormTwo active onBackToSimple={() => navigate("/multi-finance")} />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <FloatingWaButton />
-    </div>
+        <FloatingWaButton />
+      </div>
+    </>
   );
 };
 

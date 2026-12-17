@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Briefcase, ChevronDown, CircleCheck, Clock3, Hom
 import Navbars from "../../Components/Navbar/index"; // sesuaikan path
 import { kprBanks } from "./kprBanks"; // sesuaikan path
 import { calculateKpr } from "./KprSimulator"; // sesuaikan path
+import Seo from "../../Components/Seo";
 
 /* ================================================================== */
 /* Konfigurasi                                                         */
@@ -277,284 +278,287 @@ const KprForm = () => {
   const showEstimate = Number(form.property_price) > 0 && Number(form.dp_percent) >= 5 && Number(form.tenor_years) > 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
-      <Navbars />
+    <>
+      <Seo title="Ajukan KPR" description="Isi formulir pengajuan KPR secara online. Tim kami akan menghubungi kamu untuk proses selanjutnya." path="/kpr/form" />
+      <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
+        <Navbars />
 
-      <section className="px-4 lg:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24">
-        <div className="max-w-3xl mx-auto">
-          <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 mb-5 mt-24 sm:mt-16">
-            <ArrowLeft className="w-4 h-4" />
-            Kembali
-          </button>
+        <section className="px-4 lg:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24">
+          <div className="max-w-3xl mx-auto">
+            <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 mb-5 mt-24 sm:mt-16">
+              <ArrowLeft className="w-4 h-4" />
+              Kembali
+            </button>
 
-          <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-gray-100 shadow-xl overflow-hidden">
-            <div className="bg-gradient-to-r from-red-600 via-red-500 to-red-700 px-5 sm:px-8 py-6 text-white">
-              <p className="font-bold uppercase text-xs sm:text-sm text-white/80">Pengajuan</p>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black">Formulir Pengajuan KPR Rumah</h2>
-              <p className="mt-1 text-sm text-white/90">Isi data singkat tanpa upload dokumen. Bank akan menghubungi kamu untuk langkah berikutnya.</p>
-            </div>
-
-            <form id="kpr-form" onSubmit={handleSubmit} noValidate className="p-5 sm:p-8 space-y-8">
-              <div className="flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-                <p className="text-xs sm:text-sm leading-relaxed text-emerald-700">
-                  Kamu tidak perlu upload dokumen di sini. Setelah mengirim, kamu akan dihubungi untuk melengkapi dokumen seperti KTP, NPWP, dan slip gaji. Persetujuan KPR sepenuhnya keputusan bank.
-                </p>
+            <div className="bg-white rounded-2xl sm:rounded-[2rem] border border-gray-100 shadow-xl overflow-hidden">
+              <div className="bg-gradient-to-r from-red-600 via-red-500 to-red-700 px-5 sm:px-8 py-6 text-white">
+                <p className="font-bold uppercase text-xs sm:text-sm text-white/80">Pengajuan</p>
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black">Formulir Pengajuan KPR Rumah</h2>
+                <p className="mt-1 text-sm text-white/90">Isi data singkat tanpa upload dokumen. Bank akan menghubungi kamu untuk langkah berikutnya.</p>
               </div>
 
-              {/* PILIHAN KPR */}
-              <section className="space-y-5">
-                <SectionTitle title="Pilihan KPR" desc="Bank dan properti yang kamu incar." />
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <Field id="kpr-bank" label="Bank Pilihan" optional hint="Kosongkan jika belum menentukan." className="sm:col-span-2">
-                    <Select id="kpr-bank" icon={Landmark} value={form.bank} onChange={(v) => setField("bank", v)}>
-                      <option value="">Belum menentukan / bebas</option>
-                      {kprBanks.map((b) => (
-                        <option key={b.id} value={b.id}>
-                          {b.name}
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
-
-                  <Field id="kpr-type" label="Jenis Properti" error={err("property_type")}>
-                    <Select id="kpr-type" icon={Home} value={form.property_type} onChange={(v) => setField("property_type", v)} onBlur={() => touch("property_type")} hasError={!!err("property_type")}>
-                      <option value="">Pilih jenis properti</option>
-                      {PROPERTY_TYPES.map((p) => (
-                        <option key={p.value} value={p.value}>
-                          {p.label}
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
-
-                  <Field id="kpr-location" label="Lokasi Properti" error={err("property_location")}>
-                    <Input
-                      id="kpr-location"
-                      icon={MapPin}
-                      value={form.property_location}
-                      onChange={(v) => setField("property_location", v)}
-                      onBlur={() => touch("property_location")}
-                      placeholder="Contoh: Bogor Barat"
-                      hasError={!!err("property_location")}
-                    />
-                  </Field>
-                </div>
-              </section>
-
-              {/* RENCANA PEMBIAYAAN */}
-              <section className="space-y-5">
-                <SectionTitle title="Rencana Pembiayaan" desc="Terisi otomatis jika kamu datang dari simulasi." />
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <Field id="kpr-price" label="Harga Properti" error={err("property_price")} className="sm:col-span-2">
-                    <Input
-                      id="kpr-price"
-                      prefixText="Rp"
-                      inputMode="numeric"
-                      value={fmtDigits(form.property_price)}
-                      onChange={(v) => setField("property_price", digitsOnly(v))}
-                      onBlur={() => touch("property_price")}
-                      placeholder="750.000.000"
-                      hasError={!!err("property_price")}
-                    />
-                  </Field>
-
-                  <Field id="kpr-dp" label="Uang Muka (DP)" error={err("dp_percent")}>
-                    <Input
-                      id="kpr-dp"
-                      icon={Percent}
-                      suffixText="%"
-                      inputMode="numeric"
-                      value={form.dp_percent}
-                      onChange={(v) => setField("dp_percent", digitsOnly(v).slice(0, 2))}
-                      onBlur={() => touch("dp_percent")}
-                      placeholder="20"
-                      hasError={!!err("dp_percent")}
-                    />
-                  </Field>
-
-                  <Field id="kpr-tenor" label="Tenor" error={err("tenor_years")}>
-                    <Select id="kpr-tenor" icon={Clock3} value={form.tenor_years} onChange={(v) => setField("tenor_years", v)} onBlur={() => touch("tenor_years")} hasError={!!err("tenor_years")}>
-                      {TENORS.map((t) => (
-                        <option key={t} value={t}>
-                          {t} tahun
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
+              <form id="kpr-form" onSubmit={handleSubmit} noValidate className="p-5 sm:p-8 space-y-8">
+                <div className="flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                  <p className="text-xs sm:text-sm leading-relaxed text-emerald-700">
+                    Kamu tidak perlu upload dokumen di sini. Setelah mengirim, kamu akan dihubungi untuk melengkapi dokumen seperti KTP, NPWP, dan slip gaji. Persetujuan KPR sepenuhnya keputusan bank.
+                  </p>
                 </div>
 
-                {showEstimate && (
-                  <div className="rounded-2xl bg-gradient-to-br from-red-600 via-red-500 to-red-700 p-5 text-white" aria-live="polite">
-                    <p className="text-xs font-semibold text-white/80">Estimasi cicilan per bulan</p>
-                    <p className="mt-1 text-2xl sm:text-3xl font-black break-words">{rupiah(estimate.monthly)}</p>
-                    <p className="mt-1 text-xs text-white/70">
-                      Plafon {rupiah(estimate.loan)} · bunga {rate.toLocaleString("id-ID")}% per tahun. Hanya estimasi, angka final ditentukan bank.
-                    </p>
+                {/* PILIHAN KPR */}
+                <section className="space-y-5">
+                  <SectionTitle title="Pilihan KPR" desc="Bank dan properti yang kamu incar." />
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <Field id="kpr-bank" label="Bank Pilihan" optional hint="Kosongkan jika belum menentukan." className="sm:col-span-2">
+                      <Select id="kpr-bank" icon={Landmark} value={form.bank} onChange={(v) => setField("bank", v)}>
+                        <option value="">Belum menentukan / bebas</option>
+                        {kprBanks.map((b) => (
+                          <option key={b.id} value={b.id}>
+                            {b.name}
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+
+                    <Field id="kpr-type" label="Jenis Properti" error={err("property_type")}>
+                      <Select id="kpr-type" icon={Home} value={form.property_type} onChange={(v) => setField("property_type", v)} onBlur={() => touch("property_type")} hasError={!!err("property_type")}>
+                        <option value="">Pilih jenis properti</option>
+                        {PROPERTY_TYPES.map((p) => (
+                          <option key={p.value} value={p.value}>
+                            {p.label}
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+
+                    <Field id="kpr-location" label="Lokasi Properti" error={err("property_location")}>
+                      <Input
+                        id="kpr-location"
+                        icon={MapPin}
+                        value={form.property_location}
+                        onChange={(v) => setField("property_location", v)}
+                        onBlur={() => touch("property_location")}
+                        placeholder="Contoh: Bogor Barat"
+                        hasError={!!err("property_location")}
+                      />
+                    </Field>
                   </div>
-                )}
-              </section>
+                </section>
 
-              {/* DATA DIRI */}
-              <section className="space-y-5">
-                <SectionTitle title="Data Diri" />
+                {/* RENCANA PEMBIAYAAN */}
+                <section className="space-y-5">
+                  <SectionTitle title="Rencana Pembiayaan" desc="Terisi otomatis jika kamu datang dari simulasi." />
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <Field id="kpr-name" label="Nama sesuai KTP" error={err("applicant_name")} className="sm:col-span-2">
-                    <Input
-                      id="kpr-name"
-                      icon={User}
-                      value={form.applicant_name}
-                      onChange={(v) => setField("applicant_name", v)}
-                      onBlur={() => touch("applicant_name")}
-                      placeholder="Contoh: Budi Santoso"
-                      autoComplete="name"
-                      hasError={!!err("applicant_name")}
-                    />
-                  </Field>
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <Field id="kpr-price" label="Harga Properti" error={err("property_price")} className="sm:col-span-2">
+                      <Input
+                        id="kpr-price"
+                        prefixText="Rp"
+                        inputMode="numeric"
+                        value={fmtDigits(form.property_price)}
+                        onChange={(v) => setField("property_price", digitsOnly(v))}
+                        onBlur={() => touch("property_price")}
+                        placeholder="750.000.000"
+                        hasError={!!err("property_price")}
+                      />
+                    </Field>
 
-                  <Field id="kpr-phone" label="Nomor Telepon / WhatsApp" error={err("applicant_phone")}>
-                    <Input
-                      id="kpr-phone"
-                      icon={Phone}
-                      type="tel"
-                      inputMode="tel"
-                      value={form.applicant_phone}
-                      onChange={(v) => setField("applicant_phone", v)}
-                      onBlur={() => touch("applicant_phone")}
-                      placeholder="081234567890"
-                      autoComplete="tel"
-                      hasError={!!err("applicant_phone")}
-                    />
-                  </Field>
+                    <Field id="kpr-dp" label="Uang Muka (DP)" error={err("dp_percent")}>
+                      <Input
+                        id="kpr-dp"
+                        icon={Percent}
+                        suffixText="%"
+                        inputMode="numeric"
+                        value={form.dp_percent}
+                        onChange={(v) => setField("dp_percent", digitsOnly(v).slice(0, 2))}
+                        onBlur={() => touch("dp_percent")}
+                        placeholder="20"
+                        hasError={!!err("dp_percent")}
+                      />
+                    </Field>
 
-                  <Field id="kpr-email" label="Email" optional error={err("applicant_email")}>
-                    <Input
-                      id="kpr-email"
-                      icon={Mail}
-                      type="email"
-                      value={form.applicant_email}
-                      onChange={(v) => setField("applicant_email", v)}
-                      onBlur={() => touch("applicant_email")}
-                      placeholder="nama@email.com"
-                      autoComplete="email"
-                      hasError={!!err("applicant_email")}
-                    />
-                  </Field>
+                    <Field id="kpr-tenor" label="Tenor" error={err("tenor_years")}>
+                      <Select id="kpr-tenor" icon={Clock3} value={form.tenor_years} onChange={(v) => setField("tenor_years", v)} onBlur={() => touch("tenor_years")} hasError={!!err("tenor_years")}>
+                        {TENORS.map((t) => (
+                          <option key={t} value={t}>
+                            {t} tahun
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+                  </div>
 
-                  <Field id="kpr-birth-place" label="Tempat Lahir" error={err("birth_place")}>
-                    <Input id="kpr-birth-place" icon={MapPin} value={form.birth_place} onChange={(v) => setField("birth_place", v)} onBlur={() => touch("birth_place")} placeholder="Contoh: Bogor" hasError={!!err("birth_place")} />
-                  </Field>
+                  {showEstimate && (
+                    <div className="rounded-2xl bg-gradient-to-br from-red-600 via-red-500 to-red-700 p-5 text-white" aria-live="polite">
+                      <p className="text-xs font-semibold text-white/80">Estimasi cicilan per bulan</p>
+                      <p className="mt-1 text-2xl sm:text-3xl font-black break-words">{rupiah(estimate.monthly)}</p>
+                      <p className="mt-1 text-xs text-white/70">
+                        Plafon {rupiah(estimate.loan)} · bunga {rate.toLocaleString("id-ID")}% per tahun. Hanya estimasi, angka final ditentukan bank.
+                      </p>
+                    </div>
+                  )}
+                </section>
 
-                  <Field id="kpr-birth-date" label="Tanggal Lahir" error={err("birth_date")}>
-                    <Input id="kpr-birth-date" type="date" max={maxBirthDate()} value={form.birth_date} onChange={(v) => setField("birth_date", v)} onBlur={() => touch("birth_date")} hasError={!!err("birth_date")} />
-                  </Field>
+                {/* DATA DIRI */}
+                <section className="space-y-5">
+                  <SectionTitle title="Data Diri" />
 
-                  <Field id="kpr-address" label="Alamat Lengkap" error={err("applicant_address")} className="sm:col-span-2">
-                    <textarea
-                      id="kpr-address"
-                      rows={3}
-                      value={form.applicant_address}
-                      onChange={(e) => setField("applicant_address", e.target.value)}
-                      onBlur={() => touch("applicant_address")}
-                      placeholder="Jalan, RT/RW, kelurahan, kecamatan, kota"
-                      aria-invalid={!!err("applicant_address") || undefined}
-                      className={`${baseInput} px-4 resize-none ${stateInput(!!err("applicant_address"))}`}
-                    />
-                  </Field>
-                </div>
-              </section>
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <Field id="kpr-name" label="Nama sesuai KTP" error={err("applicant_name")} className="sm:col-span-2">
+                      <Input
+                        id="kpr-name"
+                        icon={User}
+                        value={form.applicant_name}
+                        onChange={(v) => setField("applicant_name", v)}
+                        onBlur={() => touch("applicant_name")}
+                        placeholder="Contoh: Budi Santoso"
+                        autoComplete="name"
+                        hasError={!!err("applicant_name")}
+                      />
+                    </Field>
 
-              {/* PEKERJAAN & PENGHASILAN */}
-              <section className="space-y-5">
-                <SectionTitle title="Pekerjaan & Penghasilan" desc="Dipakai bank untuk menilai kemampuan cicilan." />
+                    <Field id="kpr-phone" label="Nomor Telepon / WhatsApp" error={err("applicant_phone")}>
+                      <Input
+                        id="kpr-phone"
+                        icon={Phone}
+                        type="tel"
+                        inputMode="tel"
+                        value={form.applicant_phone}
+                        onChange={(v) => setField("applicant_phone", v)}
+                        onBlur={() => touch("applicant_phone")}
+                        placeholder="081234567890"
+                        autoComplete="tel"
+                        hasError={!!err("applicant_phone")}
+                      />
+                    </Field>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <Field id="kpr-job" label="Pekerjaan" error={err("occupation")} className="sm:col-span-2">
-                    <Select id="kpr-job" icon={Briefcase} value={form.occupation} onChange={(v) => setField("occupation", v)} onBlur={() => touch("occupation")} hasError={!!err("occupation")}>
-                      <option value="">Pilih pekerjaan</option>
-                      {OCCUPATIONS.map((o) => (
-                        <option key={o} value={o}>
-                          {o}
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
+                    <Field id="kpr-email" label="Email" optional error={err("applicant_email")}>
+                      <Input
+                        id="kpr-email"
+                        icon={Mail}
+                        type="email"
+                        value={form.applicant_email}
+                        onChange={(v) => setField("applicant_email", v)}
+                        onBlur={() => touch("applicant_email")}
+                        placeholder="nama@email.com"
+                        autoComplete="email"
+                        hasError={!!err("applicant_email")}
+                      />
+                    </Field>
 
-                  <Field id="kpr-income" label="Penghasilan Bersih / Bulan" error={err("monthly_income")}>
-                    <Input
-                      id="kpr-income"
-                      icon={Wallet}
-                      inputMode="numeric"
-                      value={fmtDigits(form.monthly_income)}
-                      onChange={(v) => setField("monthly_income", digitsOnly(v))}
-                      onBlur={() => touch("monthly_income")}
-                      placeholder="15.000.000"
-                      hasError={!!err("monthly_income")}
-                    />
-                  </Field>
+                    <Field id="kpr-birth-place" label="Tempat Lahir" error={err("birth_place")}>
+                      <Input id="kpr-birth-place" icon={MapPin} value={form.birth_place} onChange={(v) => setField("birth_place", v)} onBlur={() => touch("birth_place")} placeholder="Contoh: Bogor" hasError={!!err("birth_place")} />
+                    </Field>
 
-                  <Field id="kpr-obligation" label="Total Cicilan Lain / Bulan" optional hint="Isi jika ada cicilan lain (kendaraan, kartu kredit, dll).">
-                    <Input id="kpr-obligation" icon={Wallet} inputMode="numeric" value={fmtDigits(form.monthly_obligation)} onChange={(v) => setField("monthly_obligation", digitsOnly(v))} placeholder="0" />
-                  </Field>
-                </div>
-              </section>
+                    <Field id="kpr-birth-date" label="Tanggal Lahir" error={err("birth_date")}>
+                      <Input id="kpr-birth-date" type="date" max={maxBirthDate()} value={form.birth_date} onChange={(v) => setField("birth_date", v)} onBlur={() => touch("birth_date")} hasError={!!err("birth_date")} />
+                    </Field>
 
-              <p className="text-center text-xs sm:text-sm text-gray-500 leading-relaxed">Dengan mengirim formulir, kamu menyetujui data diteruskan ke bank mitra dan dihubungi oleh bank untuk proses pengajuan KPR.</p>
+                    <Field id="kpr-address" label="Alamat Lengkap" error={err("applicant_address")} className="sm:col-span-2">
+                      <textarea
+                        id="kpr-address"
+                        rows={3}
+                        value={form.applicant_address}
+                        onChange={(e) => setField("applicant_address", e.target.value)}
+                        onBlur={() => touch("applicant_address")}
+                        placeholder="Jalan, RT/RW, kelurahan, kecamatan, kota"
+                        aria-invalid={!!err("applicant_address") || undefined}
+                        className={`${baseInput} px-4 resize-none ${stateInput(!!err("applicant_address"))}`}
+                      />
+                    </Field>
+                  </div>
+                </section>
 
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-500 to-red-600 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl shadow-red-200 hover:scale-[1.01] active:scale-[0.98] transition-all duration-300">
-                Ajukan KPR
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-              </button>
+                {/* PEKERJAAN & PENGHASILAN */}
+                <section className="space-y-5">
+                  <SectionTitle title="Pekerjaan & Penghasilan" desc="Dipakai bank untuk menilai kemampuan cicilan." />
 
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <span className="h-px flex-1 bg-gray-200" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-gray-400">atau</span>
-                  <span className="h-px flex-1 bg-gray-200" />
-                </div>
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <Field id="kpr-job" label="Pekerjaan" error={err("occupation")} className="sm:col-span-2">
+                      <Select id="kpr-job" icon={Briefcase} value={form.occupation} onChange={(v) => setField("occupation", v)} onBlur={() => touch("occupation")} hasError={!!err("occupation")}>
+                        <option value="">Pilih pekerjaan</option>
+                        {OCCUPATIONS.map((o) => (
+                          <option key={o} value={o}>
+                            {o}
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+
+                    <Field id="kpr-income" label="Penghasilan Bersih / Bulan" error={err("monthly_income")}>
+                      <Input
+                        id="kpr-income"
+                        icon={Wallet}
+                        inputMode="numeric"
+                        value={fmtDigits(form.monthly_income)}
+                        onChange={(v) => setField("monthly_income", digitsOnly(v))}
+                        onBlur={() => touch("monthly_income")}
+                        placeholder="15.000.000"
+                        hasError={!!err("monthly_income")}
+                      />
+                    </Field>
+
+                    <Field id="kpr-obligation" label="Total Cicilan Lain / Bulan" optional hint="Isi jika ada cicilan lain (kendaraan, kartu kredit, dll).">
+                      <Input id="kpr-obligation" icon={Wallet} inputMode="numeric" value={fmtDigits(form.monthly_obligation)} onChange={(v) => setField("monthly_obligation", digitsOnly(v))} placeholder="0" />
+                    </Field>
+                  </div>
+                </section>
+
+                <p className="text-center text-xs sm:text-sm text-gray-500 leading-relaxed">Dengan mengirim formulir, kamu menyetujui data diteruskan ke bank mitra dan dihubungi oleh bank untuk proses pengajuan KPR.</p>
 
                 <button
-                  type="button"
-                  onClick={handleWhatsApp}
-                  className="w-full py-3.5 rounded-2xl border-2 border-green-500 bg-green-50 text-green-700 font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-green-100 active:scale-[0.98] transition-all duration-300">
-                  <MessageCircle className="w-5 h-5" />
-                  Pengajuan Lewat WhatsApp
+                  type="submit"
+                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-500 to-red-600 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl shadow-red-200 hover:scale-[1.01] active:scale-[0.98] transition-all duration-300">
+                  Ajukan KPR
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
 
-                <p className="text-center text-xs sm:text-sm text-gray-500">Males isi formulir? Kamu bisa langsung ajukan lewat WhatsApp, tim kami bantu prosesnya.</p>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <span className="h-px flex-1 bg-gray-200" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-400">atau</span>
+                    <span className="h-px flex-1 bg-gray-200" />
+                  </div>
 
-      {/* POPUP BERHASIL */}
-      {openSuccess && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
-          <div role="dialog" aria-modal="true" aria-labelledby="kpr-success-title" className="w-full max-w-md rounded-2xl sm:rounded-[2rem] bg-white p-6 shadow-2xl text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
-              <CircleCheck className="h-8 w-8 text-green-600" />
-            </span>
-            <h3 id="kpr-success-title" className="mt-4 text-lg font-black text-gray-900">
-              Pengajuan Berhasil Dikirim
-            </h3>
-            <p className="mt-1 text-sm text-gray-600 leading-relaxed">Terima kasih! Data kamu sudah kami terima. Tim kami atau pihak bank akan menghubungi lewat telepon atau WhatsApp dalam 1x24 jam kerja.</p>
+                  <button
+                    type="button"
+                    onClick={handleWhatsApp}
+                    className="w-full py-3.5 rounded-2xl border-2 border-green-500 bg-green-50 text-green-700 font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-green-100 active:scale-[0.98] transition-all duration-300">
+                    <MessageCircle className="w-5 h-5" />
+                    Pengajuan Lewat WhatsApp
+                  </button>
 
-            <button
-              type="button"
-              onClick={handleCloseSuccess}
-              className="mt-5 w-full rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
-              Selesai
-            </button>
+                  <p className="text-center text-xs sm:text-sm text-gray-500">Males isi formulir? Kamu bisa langsung ajukan lewat WhatsApp, tim kami bantu prosesnya.</p>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
-    </div>
+        </section>
+
+        {/* POPUP BERHASIL */}
+        {openSuccess && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
+            <div role="dialog" aria-modal="true" aria-labelledby="kpr-success-title" className="w-full max-w-md rounded-2xl sm:rounded-[2rem] bg-white p-6 shadow-2xl text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
+                <CircleCheck className="h-8 w-8 text-green-600" />
+              </span>
+              <h3 id="kpr-success-title" className="mt-4 text-lg font-black text-gray-900">
+                Pengajuan Berhasil Dikirim
+              </h3>
+              <p className="mt-1 text-sm text-gray-600 leading-relaxed">Terima kasih! Data kamu sudah kami terima. Tim kami atau pihak bank akan menghubungi lewat telepon atau WhatsApp dalam 1x24 jam kerja.</p>
+
+              <button
+                type="button"
+                onClick={handleCloseSuccess}
+                className="mt-5 w-full rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
+                Selesai
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </>
   );
 };
 

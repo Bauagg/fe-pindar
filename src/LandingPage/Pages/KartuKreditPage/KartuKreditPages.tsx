@@ -7,6 +7,7 @@ import CompareBar from "../../Components/KartuKredit/CompareBar";
 
 import { useCreditCards } from "../../../hooks/useCreditCards";
 import { CreditCardItem } from "../../../types/creditcard";
+import Seo from "../../Components/Seo";
 
 const DetailKartu = () => {
   const [selectedCompare, setSelectedCompare] = useState<CreditCardItem[]>([]);
@@ -78,38 +79,42 @@ const DetailKartu = () => {
   };
 
   return (
-    <div className="bg-gray-100 p-4 md:p-8 font-signika min-h-screen">
-      <div className="fixed top-0 left-0 w-full z-40 bg-white">
-        <Navbar />
-      </div>
+    <>
+      <Seo title="Kartu Kredit Terbaik" description="Temukan kartu kredit dengan cashback, poin, dan promo terbaik. Lihat biaya tahunan dan syaratnya, lalu ajukan online." path="/kartukredit" />
 
-      {/* HEADER */}
-      <div className="mt-20 w-full pb-6">
-        <p>
-          Home {">"} Kartu Kredit {">"} Semua Kartu Kredit
-        </p>
-
-        <h1 className="text-2xl font-bold">Kartu Kredit</h1>
-      </div>
-
-      {/* CONTENT */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* SIDEBAR */}
-        <div className="lg:col-span-1">
-          <FilterSidebar filters={filters} setFilters={setFilters} />
+      <div className="bg-gray-100 p-4 md:p-8 font-signika min-h-screen">
+        <div className="fixed top-0 left-0 w-full z-40 bg-white">
+          <Navbar />
         </div>
 
-        {/* LIST */}
-        <div className="lg:col-span-3">
-          <LoanList data={cards} selected={selectedCompare} onCompare={handleCompare} loading={loading} />
+        {/* HEADER */}
+        <div className="mt-20 w-full pb-6">
+          <p>
+            Home {">"} Kartu Kredit {">"} Semua Kartu Kredit
+          </p>
 
-          <div ref={loadMoreRef} className="h-10" />
+          <h1 className="text-2xl font-bold">Kartu Kredit</h1>
         </div>
-      </div>
 
-      {/* COMPARE */}
-      <CompareBar selected={selectedCompare} onRemove={(id) => setSelectedCompare((prev) => prev.filter((x) => x.id !== id))} onClear={() => setSelectedCompare([])} />
-    </div>
+        {/* CONTENT */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* SIDEBAR */}
+          <div className="lg:col-span-1">
+            <FilterSidebar filters={filters} setFilters={setFilters} />
+          </div>
+
+          {/* LIST */}
+          <div className="lg:col-span-3">
+            <LoanList data={cards} selected={selectedCompare} onCompare={handleCompare} loading={loading} />
+
+            <div ref={loadMoreRef} className="h-10" />
+          </div>
+        </div>
+
+        {/* COMPARE */}
+        <CompareBar selected={selectedCompare} onRemove={(id) => setSelectedCompare((prev) => prev.filter((x) => x.id !== id))} onClear={() => setSelectedCompare([])} />
+      </div>
+    </>
   );
 };
 

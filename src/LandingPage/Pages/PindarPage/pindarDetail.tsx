@@ -8,6 +8,8 @@ import Navbars from "../../Components/Navbar/index";
 import RedirectModal from "../../Components/Riderect/RiderectModal";
 import { FaqPindar } from "../../Components/Legal/FAQ";
 import Footer from "../../Components/Footer";
+import Seo from "../../Components/Seo";
+import { toDescription } from "../../../utils/seo";
 
 interface DetailItem {
   id: string;
@@ -195,23 +197,31 @@ const PindarDetail = () => {
     },
   ];
 
+  const seoDescription = toDescription(
+    `Info lengkap ${data.lenderName}: pinjaman hingga ${formatRupiah(data.maxLoan)}, tenor maksimal ${data.maxTenor}, ${data.loanType}. Cek syarat dokumen dan ajukan online.`,
+    `Informasi lengkap ${data.lenderName}: limit pinjaman, tenor, dan persyaratan dokumen.`
+  );
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika overflow-x-hidden">
-      <Navbars />
+    <>
+      <Seo title={`Pindar | ${data.lenderName}: Limit, Tenor & Syarat`} description={seoDescription} path={`/pindardetail/${id}`} image={`${baseURL}/api${data.imageLink}`} />
 
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-red-600 via-red-500 to-red-700"></div>
+      <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika overflow-x-hidden">
+        <Navbars />
 
-        <div className="absolute top-0 left-0 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+        {/* HERO */}
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-red-600 via-red-500 to-red-700"></div>
 
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-8 sm:py-10 lg:py-20">
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-10 items-center mt-10 sm:mt-12">
-            {/* LEFT */}
-            <div className="min-w-0">
-              <div
-                className="
+          <div className="absolute top-0 left-0 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+
+          <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-8 sm:py-10 lg:py-20">
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-10 items-center mt-10 sm:mt-12">
+              {/* LEFT */}
+              <div className="min-w-0">
+                <div
+                  className="
                   inline-flex
                   items-center
                   gap-2
@@ -226,12 +236,12 @@ const PindarDetail = () => {
                   mb-5
                   mt-5
                 ">
-                <BadgeCheck className="w-4 h-4" />
-                Pindar Terverifikasi
-              </div>
+                  <BadgeCheck className="w-4 h-4" />
+                  Pindar Terverifikasi
+                </div>
 
-              <h1
-                className="
+                <h1
+                  className="
                   text-3xl
                   md:text-3xl
                   lg:text-5xl
@@ -240,11 +250,11 @@ const PindarDetail = () => {
                   leading-tight
                   break-words
                 ">
-                {data.lenderName}
-              </h1>
+                  {data.lenderName}
+                </h1>
 
-              <p
-                className="
+                <p
+                  className="
                   mt-4
                   text-white/90
                   text-sm
@@ -252,13 +262,13 @@ const PindarDetail = () => {
                   leading-relaxed
                   max-w-xl
                 ">
-                Informasi lengkap mengenai limit pinjaman, tenor, metode pembayaran, serta persyaratan dokumen.
-              </p>
+                  Informasi lengkap mengenai limit pinjaman, tenor, metode pembayaran, serta persyaratan dokumen.
+                </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 mt-7">
-                <button
-                  onClick={() => setOpenRedirect(true)}
-                  className="
+                <div className="flex flex-col sm:flex-row gap-3 mt-7">
+                  <button
+                    onClick={() => setOpenRedirect(true)}
+                    className="
                     px-5 sm:px-7
                     py-3
                     rounded-xl sm:rounded-2xl
@@ -272,16 +282,16 @@ const PindarDetail = () => {
                     active:scale-[0.98]
                     transition-all duration-300
                   ">
-                  Ajukan Sekarang
-                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                </button>
+                    Ajukan Sekarang
+                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+                </div>
               </div>
-            </div>
 
-            {/* RIGHT */}
-            <div className="flex justify-center lg:justify-end min-w-0">
-              <div
-                className="
+              {/* RIGHT */}
+              <div className="flex justify-center lg:justify-end min-w-0">
+                <div
+                  className="
                   bg-white
                   rounded-2xl sm:rounded-[2rem]
                   shadow-2xl
@@ -289,23 +299,23 @@ const PindarDetail = () => {
                   w-full
                   max-w-sm
                 ">
-                <div className="flex items-center justify-center p-2">
-                  <img
-                    src={`${baseURL}/api${data.imageLink}`}
-                    alt={data.lenderName}
-                    className="
+                  <div className="flex items-center justify-center p-2">
+                    <img
+                      src={`${baseURL}/api${data.imageLink}`}
+                      alt={data.lenderName}
+                      className="
                       w-full
                       h-full
                       max-h-[180px]
                       sm:max-h-[240px]
                       object-contain
                     "
-                  />
-                </div>
+                    />
+                  </div>
 
-                <div className="mt-4 text-center">
-                  <div
-                    className="
+                  <div className="mt-4 text-center">
+                    <div
+                      className="
                       mt-2
                       inline-flex
                       items-center
@@ -317,27 +327,27 @@ const PindarDetail = () => {
                       text-xs sm:text-sm
                       font-bold
                     ">
-                    <ShieldCheck className="w-4 h-4" />
-                    Legal & Terverifikasi
+                      <ShieldCheck className="w-4 h-4" />
+                      Legal & Terverifikasi
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* INFO CARD */}
-      <section className="relative -mt-6 sm:-mt-8 lg:-mt-12 px-4 lg:px-8 pb-8 sm:pb-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            {infoCards.map((item, index) => {
-              const Icon = item.icon;
+        {/* INFO CARD */}
+        <section className="relative -mt-6 sm:-mt-8 lg:-mt-12 px-4 lg:px-8 pb-8 sm:pb-10">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+              {infoCards.map((item, index) => {
+                const Icon = item.icon;
 
-              return (
-                <div
-                  key={index}
-                  className="
+                return (
+                  <div
+                    key={index}
+                    className="
                     min-w-0
                     bg-white
                     rounded-2xl
@@ -346,21 +356,21 @@ const PindarDetail = () => {
                     shadow-lg
                     p-4 sm:p-6
                   ">
-                  <div
-                    className="
+                    <div
+                      className="
                       w-11 h-11
                       sm:w-14 sm:h-14
                       rounded-2xl
                       bg-red-50
                       flex items-center justify-center
                     ">
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-red-500" />
-                  </div>
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-red-500" />
+                    </div>
 
-                  <p className="mt-3 text-xs sm:text-sm text-gray-500 font-semibold">{item.title}</p>
+                    <p className="mt-3 text-xs sm:text-sm text-gray-500 font-semibold">{item.title}</p>
 
-                  <h3
-                    className="
+                    <h3
+                      className="
                       mt-1
                       text-sm
                       sm:text-xl
@@ -369,21 +379,21 @@ const PindarDetail = () => {
                       leading-snug
                       break-words
                     ">
-                    {item.value}
-                  </h3>
-                </div>
-              );
-            })}
+                      {item.value}
+                    </h3>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CONTENT */}
-      <section className="px-4 lg:px-8 pb-10 sm:pb-16">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-          {/* INFORMASI */}
-          <div
-            className="
+        {/* CONTENT */}
+        <section className="px-4 lg:px-8 pb-10 sm:pb-16">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+            {/* INFORMASI */}
+            <div
+              className="
               min-w-0
               overflow-hidden
               bg-white
@@ -392,9 +402,9 @@ const PindarDetail = () => {
               shadow-xl
               p-4 sm:p-6 lg:p-8
             ">
-            <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
-              <div
-                className="
+              <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+                <div
+                  className="
                   w-11 h-11
                   sm:w-14 sm:h-14
                   shrink-0
@@ -402,18 +412,18 @@ const PindarDetail = () => {
                   bg-red-50
                   flex items-center justify-center
                 ">
-                <Info className="w-5 h-5 sm:w-6 sm:h-6 text-red-500" />
+                  <Info className="w-5 h-5 sm:w-6 sm:h-6 text-red-500" />
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-red-500 font-bold uppercase text-xs sm:text-sm">Informasi</p>
+
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-800 break-words">Tentang {data.lenderName}</h2>
+                </div>
               </div>
 
-              <div className="min-w-0">
-                <p className="text-red-500 font-bold uppercase text-xs sm:text-sm">Informasi</p>
-
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-800 break-words">Tentang {data.lenderName}</h2>
-              </div>
-            </div>
-
-            <div
-              className="
+              <div
+                className="
                 prose
                 prose-sm
                 sm:prose-base
@@ -436,15 +446,15 @@ const PindarDetail = () => {
                 [&_table]:block
                 [&_table]:overflow-x-auto
               "
-              dangerouslySetInnerHTML={{
-                __html: data.additionalInformation,
-              }}
-            />
-          </div>
+                dangerouslySetInnerHTML={{
+                  __html: data.additionalInformation,
+                }}
+              />
+            </div>
 
-          {/* SYARAT */}
-          <div
-            className="
+            {/* SYARAT */}
+            <div
+              className="
               min-w-0
               overflow-hidden
               bg-white
@@ -453,9 +463,9 @@ const PindarDetail = () => {
               shadow-xl
               p-4 sm:p-6 lg:p-8
             ">
-            <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
-              <div
-                className="
+              <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+                <div
+                  className="
                   w-11 h-11
                   sm:w-14 sm:h-14
                   shrink-0
@@ -463,39 +473,39 @@ const PindarDetail = () => {
                   bg-red-50
                   flex items-center justify-center
                 ">
-                <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-red-500" />
+                  <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-red-500" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-red-500 font-bold uppercase text-xs sm:text-sm">Persyaratan</p>
+
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-800">Dokumen Dibutuhkan</h2>
+                </div>
+
+                {termsCount > 0 && <span className="shrink-0 rounded-full bg-red-50 border border-red-100 text-red-600 text-xs sm:text-sm font-bold px-3 py-1.5">{termsCount} item</span>}
               </div>
 
-              <div className="min-w-0 flex-1">
-                <p className="text-red-500 font-bold uppercase text-xs sm:text-sm">Persyaratan</p>
+              {termsGroups.length > 0 ? (
+                <div className="space-y-6">
+                  {termsGroups.map((group, gIndex) => (
+                    <div key={gIndex}>
+                      {group.title && (
+                        <div className="flex items-center gap-3 mb-3">
+                          <span className="w-1.5 h-5 rounded-full bg-red-500 shrink-0"></span>
 
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-800">Dokumen Dibutuhkan</h2>
-              </div>
+                          <h3 className="text-sm sm:text-base font-black text-gray-800 break-words [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: group.title }} />
+                        </div>
+                      )}
 
-              {termsCount > 0 && <span className="shrink-0 rounded-full bg-red-50 border border-red-100 text-red-600 text-xs sm:text-sm font-bold px-3 py-1.5">{termsCount} item</span>}
-            </div>
+                      <ul className="space-y-3">
+                        {group.items.map((item, iIndex) => (
+                          <li key={iIndex} className="flex items-start gap-3 sm:gap-4 rounded-2xl border border-gray-100 bg-gray-50/70 p-3.5 sm:p-4">
+                            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-red-50 flex items-center justify-center shrink-0 mt-0.5">
+                              <CircleCheck className="w-4 h-4 sm:w-5 sm:h-5 text-red-500" />
+                            </div>
 
-            {termsGroups.length > 0 ? (
-              <div className="space-y-6">
-                {termsGroups.map((group, gIndex) => (
-                  <div key={gIndex}>
-                    {group.title && (
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="w-1.5 h-5 rounded-full bg-red-500 shrink-0"></span>
-
-                        <h3 className="text-sm sm:text-base font-black text-gray-800 break-words [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: group.title }} />
-                      </div>
-                    )}
-
-                    <ul className="space-y-3">
-                      {group.items.map((item, iIndex) => (
-                        <li key={iIndex} className="flex items-start gap-3 sm:gap-4 rounded-2xl border border-gray-100 bg-gray-50/70 p-3.5 sm:p-4">
-                          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-red-50 flex items-center justify-center shrink-0 mt-0.5">
-                            <CircleCheck className="w-4 h-4 sm:w-5 sm:h-5 text-red-500" />
-                          </div>
-
-                          <div
-                            className="
+                            <div
+                              className="
                               min-w-0
                               flex-1
                               text-sm sm:text-base
@@ -518,18 +528,18 @@ const PindarDetail = () => {
                               [&_ol]:space-y-1
                               [&_li]:marker:text-red-500
                             "
-                            dangerouslySetInnerHTML={{ __html: item }}
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              // fallback bila format HTML dari API tidak berupa daftar
-              <div
-                className="
+                              dangerouslySetInnerHTML={{ __html: item }}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                // fallback bila format HTML dari API tidak berupa daftar
+                <div
+                  className="
                   text-sm sm:text-base
                   leading-relaxed
                   text-gray-700
@@ -539,19 +549,20 @@ const PindarDetail = () => {
                   [&_strong]:text-gray-900
                   [&_p+p]:mt-3
                 "
-                dangerouslySetInnerHTML={{ __html: data.termsDocument }}
-              />
-            )}
+                  dangerouslySetInnerHTML={{ __html: data.termsDocument }}
+                />
+              )}
+            </div>
           </div>
-        </div>
 
-        <FaqPindar className="max-w-7xl mx-auto mt-10" />
-      </section>
+          <FaqPindar className="max-w-7xl mx-auto mt-10" />
+        </section>
 
-      <RedirectModal open={openRedirect} onClose={() => setOpenRedirect(false)} lenderName={data.lenderName} lenderImage={`${baseURL}/api${data.imageLink}`} redirectUrl={data.directLink} />
+        <RedirectModal open={openRedirect} onClose={() => setOpenRedirect(false)} lenderName={data.lenderName} lenderImage={`${baseURL}/api${data.imageLink}`} redirectUrl={data.directLink} />
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </>
   );
 };
 

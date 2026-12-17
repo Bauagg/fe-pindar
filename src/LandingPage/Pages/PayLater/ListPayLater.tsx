@@ -3,10 +3,12 @@ import { ArrowRight, CalendarDays, Percent, Wallet } from "lucide-react";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
 import { dummyPayLater } from "../../../types/dummyPayLater";
+import Seo from "../../Components/Seo";
 
 const ListPayLater = () => {
   return (
     <>
+      <Seo title="Paylater Terbaik" description="Bandingkan layanan paylater: limit, bunga, tenor, dan promo. Belanja sekarang, bayar belakangan dengan aman." path="/paylater" />
       <Navbar />
 
       <main className="bg-gradient-to-b from-red-50 via-white to-white min-h-screen">

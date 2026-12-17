@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, FileText, Home, Info, Loader2, Phone, Play, Repeat, Tag, User, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, Banknote, Check, CheckCircle2, FileText, Home, Info, Loader2, MapPin, Phone, Play, Repeat, ShieldCheck, Tag, User, X } from "lucide-react";
 import PhoneUsedModal from "./PhoneUseModal";
 import { submitApplication, type FormState, type Layanan } from "./multifinanceApi";
 
@@ -37,7 +37,7 @@ export const layananList = [
 
 const LAYANAN_NOTE: Record<string, string> = {
   "Jaminkan BPKB": "Syarat tahun: mobil min. 2007, motor min. 2016.",
-  "Jaminkan SHM": "Jaminan berupa sertifikat hak milik (SHM atau SHGB).",
+  "Jaminkan SHM": "Hanya menerima SHM. Wilayah Jabodetabek, Bandung, Surabaya.",
   "Take Over Kendaraan": "Untuk kendaraan yang masih dalam cicilan leasing. Syarat tahun: mobil min. 2007, motor min. 2016.",
 };
 
@@ -56,6 +56,12 @@ export const isPhoneUsedError = (err: unknown): boolean => {
 /* =========================================
    KONFIGURASI
 ========================================== */
+
+const SHM_TERMS = [
+  { icon: ShieldCheck, label: "Jaminan", value: "Hanya menerima SHM" },
+  { icon: MapPin, label: "Wilayah", value: "Jabodetabek, Bandung, dan Surabaya" },
+  { icon: Banknote, label: "NJOP", value: "Minimal Rp 750 juta" },
+];
 
 const PHONE_RE = /^(\+62|62|0)8[1-9][0-9]{7,10}$/;
 
@@ -203,7 +209,7 @@ const MultiFinanceFullFormTwo = ({ active }: Props) => {
   const [submitError, setSubmitError] = useState("");
   const [refNumber, setRefNumber] = useState("");
   const [usedPhone, setUsedPhone] = useState("");
-
+  const [shmInfoOpen, setShmInfoOpen] = useState(false);
   const setField = (key: keyof FormState, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
   const touch = (key: keyof FormState) => setTouched((t) => ({ ...t, [key]: true }));
 
@@ -217,6 +223,7 @@ const MultiFinanceFullFormTwo = ({ active }: Props) => {
       };
     });
     touch("layanan");
+    if (v === "Jaminkan SHM") setShmInfoOpen(true);
   };
 
   const handleJenis = (v: string) => {
@@ -269,11 +276,18 @@ const MultiFinanceFullFormTwo = ({ active }: Props) => {
   /* ---------- Efek ---------- */
 
   useEffect(() => {
-    document.body.style.overflow = openConfirm || openSuccess || phoneUsedOpen || videoOpen ? "hidden" : "";
+    document.body.style.overflow = openConfirm || openSuccess || phoneUsedOpen || videoOpen || shmInfoOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [openConfirm, openSuccess, phoneUsedOpen, videoOpen]);
+  }, [openConfirm, openSuccess, phoneUsedOpen, videoOpen, shmInfoOpen]);
+
+  useEffect(() => {
+    if (!shmInfoOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setShmInfoOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [shmInfoOpen]);
 
   // Tutup popup video dengan tombol Esc
   useEffect(() => {
@@ -473,6 +487,25 @@ const MultiFinanceFullFormTwo = ({ active }: Props) => {
               })}
             </div>
             {err("layanan") && <p className="mt-1.5 text-xs sm:text-sm text-red-500 font-semibold">{err("layanan")}</p>}
+
+            {isSHM && (
+              <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                <p className="flex items-center gap-2 text-sm font-black text-amber-800">
+                  <Info className="h-4 w-4" />
+                  Syarat & Ketentuan SHM
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {SHM_TERMS.map(({ icon: Icon, label, value }) => (
+                    <li key={label} className="flex items-start gap-2.5 text-xs leading-relaxed text-amber-900 sm:text-sm">
+                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                      <span>
+                        <span className="font-bold">{label}:</span> {value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
 
@@ -518,6 +551,54 @@ const MultiFinanceFullFormTwo = ({ active }: Props) => {
 
             <div className="aspect-video overflow-hidden rounded-2xl bg-black shadow-2xl">
               <iframe src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?autoplay=1&rel=0`} title="Video panduan pengisian formulir" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen className="h-full w-full" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* POPUP: SYARAT & KETENTUAN SHM */}
+      {shmInfoOpen && (
+        <div className="fixed inset-0 z-[105] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shm-info-title">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShmInfoOpen(false)} />
+
+          <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] bg-white shadow-2xl animate-[popIn_.3s_ease]">
+            <div className="flex items-start justify-between gap-4 bg-gradient-to-r from-red-600 via-red-500 to-red-700 px-6 py-5 text-white">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20">
+                  <Home className="h-6 w-6" />
+                </div>
+                <div>
+                  <h3 id="shm-info-title" className="text-lg font-black sm:text-xl">
+                    Syarat & Ketentuan SHM
+                  </h3>
+                  <p className="text-xs text-white/90 sm:text-sm">Cek dulu sebelum lanjut ya.</p>
+                </div>
+              </div>
+              <button onClick={() => setShmInfoOpen(false)} aria-label="Tutup" className="rounded-lg p-1 hover:bg-white/20">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-6">
+              <ul className="space-y-3">
+                {SHM_TERMS.map(({ icon: Icon, label, value }) => (
+                  <li key={label} className="flex items-center gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-semibold text-gray-500">{label}</span>
+                      <span className="block text-sm font-black text-gray-900 sm:text-base">{value}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={() => setShmInfoOpen(false)}
+                className="mt-6 w-full rounded-2xl bg-gradient-to-r from-red-500 to-red-600 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] sm:text-base">
+                Saya Mengerti
+              </button>
             </div>
           </div>
         </div>

@@ -6,6 +6,8 @@ import { CalendarDays, Eye, ArrowRight, BookOpen, ShieldAlert } from "lucide-rea
 
 import Navbar from "../../Components/Navbar";
 import Footer from "../Footer";
+import Seo from "../../Components/Seo";
+import { toDescription } from "../../../utils/seo";
 
 interface ContentItem {
   id: string;
@@ -76,6 +78,7 @@ const EducationDetail = () => {
     }).format(new Date(date));
   };
 
+  // LOADING (tanpa SEO)
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 font-signika">
@@ -96,9 +99,12 @@ const EducationDetail = () => {
     );
   }
 
+  // KONTEN TIDAK DITEMUKAN (jangan pakai detail.xxx di blok ini)
   if (!detail) {
     return (
       <div className="min-h-screen bg-gray-50 font-signika">
+        <Seo title="Konten Tidak Ditemukan" description="Artikel edukasi yang kamu cari tidak ditemukan." path={`/education/${id}`} noIndex />
+
         <Navbar />
 
         <div className="flex items-center justify-center h-[70vh] px-4">
@@ -124,8 +130,13 @@ const EducationDetail = () => {
     );
   }
 
+  // SEO (di bawah pengecekan, jadi detail pasti ada)
+  const seoDescription = toDescription(detail.contentDetail, `Baca artikel edukasi finansial "${detail.title}" dari Pindar Bank. Tips dan panduan keuangan yang mudah dipahami.`);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
+      <Seo title={detail.title} description={seoDescription} path={`/education/${id}`} image={`${baseURL}/api${detail.imageLink}`} type="article" />
+
       <Navbar />
 
       {/* HERO */}

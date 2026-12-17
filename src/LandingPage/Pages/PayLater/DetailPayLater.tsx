@@ -5,9 +5,11 @@ import { ArrowRight, BadgeCheck, Building2, CalendarDays, CheckCircle2, FileText
 
 import Navbars from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
+import Seo from "../../Components/Seo";
 import { dummyPayLater } from "../../../types/dummyPayLater";
 import { FaqPaylater } from "../../Components/Legal/FAQ";
 import RedirectPopup from "../../Components/RedirectPopup";
+import { toDescription } from "../../../utils/seo";
 
 const DetailPayLater = () => {
   const navigate = useNavigate();
@@ -15,9 +17,13 @@ const DetailPayLater = () => {
 
   const data = dummyPayLater.find((item) => item.id === id);
   const [showRedirect, setShowRedirect] = useState(false);
+
+  // DATA TIDAK DITEMUKAN (jangan pakai data.xxx di blok ini)
   if (!data) {
     return (
       <div className="min-h-screen bg-gray-50 font-signika">
+        <Seo title="Paylater Tidak Ditemukan" description="Layanan paylater yang kamu cari tidak ditemukan." path={`/paylater/${id}`} noIndex />
+
         <Navbars />
 
         <div className="flex items-center justify-center h-[70vh] px-4">
@@ -46,8 +52,18 @@ const DetailPayLater = () => {
     { title: "Tenor", value: data.tenor, icon: CalendarDays },
   ];
 
+  // SEO (di bawah pengecekan, jadi data pasti ada)
+  const seoParts = [data.limit && `limit ${data.limit}`, data.bunga && `bunga ${data.bunga}`, data.tenor && `tenor ${data.tenor}`].filter(Boolean).join(", ");
+
+  const seoDescription = toDescription(
+    `${data.nama} dari ${data.publisher}: ${seoParts}. Cek biaya layanan, keunggulan, dan dokumen yang dibutuhkan sebelum mengajukan.`,
+    `Info lengkap ${data.nama}: limit, bunga, tenor, dan dokumen yang dibutuhkan. Ajukan paylater online sekarang.`
+  );
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
+      <Seo title={`Pindar | ${data.nama}: Limit, Bunga & Syarat`} description={seoDescription} path={`/paylater/${id}`} />
+
       <Navbars />
 
       {/* HERO */}

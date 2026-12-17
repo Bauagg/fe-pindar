@@ -11,6 +11,8 @@ import RedirectModal from "../../Components/Riderect/RiderectModal";
 import { CreditCardDetail as CreditCardDetailType } from "../../../types/creditcard";
 import { FaqKartuKredit } from "../../Components/Legal/FAQ";
 import Footer from "../../Components/Footer";
+import Seo from "../../Components/Seo";
+import { toDescription } from "../../../utils/seo";
 
 const CreditCardDetail = () => {
   const navigate = useNavigate();
@@ -135,9 +137,24 @@ const CreditCardDetail = () => {
     },
   ];
 
+  const feeText = Number(data.yearlyFee) > 0 ? `iuran tahunan ${formatRupiah(data.yearlyFee)}` : "bebas iuran tahunan";
+
+  const seoParts = [
+    data.publisher?.name && `diterbitkan ${data.publisher.name}`,
+    data.type?.name && `jenis ${data.type.name}`,
+    feeText,
+    Number(data.monthlyIncomeMinimum) > 0 && `minimal penghasilan ${formatRupiah(data.monthlyIncomeMinimum)}/bulan`,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  const seoDescription = toDescription(`${data.title}: ${seoParts}. Lihat fitur, syarat dokumen, dan ajukan online.`, `Lihat fitur, iuran tahunan, dan syarat pengajuan ${data.title}. Ajukan online sekarang.`);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
+      <Seo title={`Pindar | ${data.title}: Fitur, Biaya & Syarat`} description={seoDescription} path={`/creditcarddetail/${id}`} image={`${baseURL}/api${data.imageLink}`} />
       <Navbar />
+      {/* ...sisanya tetap */}
 
       {/* HERO */}
       <section className="relative overflow-hidden">

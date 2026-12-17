@@ -8,7 +8,6 @@ import HeroSection from "../Components/Hero";
 import RekomendasiApp from "../Components/pinjamanDaring/RecomentPinjaman";
 import EducationLanding from "../Components/Education/EducationLanding";
 import RekomendasiCreditCard from "../Components/RecomentCC/RecomentCC";
-import PopularPlus from "../Components/Iklan/popularplus";
 import PopularDeal from "../Components/Iklan/populardeal";
 import RekomendasiPinjamanBank from "../RekomendasiPinjamanBank/RekomendasiPinjamanBank";
 import RekomendasiMultifinance from "../Components/multifinance/RekomendasiMultifinance";
@@ -16,10 +15,12 @@ import BannerMultifinance from "../Components/Iklan/bannerMultifinance";
 import VideoPindar from "../Components/Iklan/VideoPindar";
 import KprSection from "../Components/Kpr/KprSection";
 import ChatPindarFloating from "./ChatAIPindar/ChatPindarFloating";
+import Seo from "../Components/Seo";
 
 const LandingPageUdin: React.FC = () => {
   return (
     <section className="font-signika  mx-auto ">
+      <Seo title="Pindar – Marketplace Finansial Indonesia" description="Pindar.id adalah marketplace finansial Indonesia yang memudahkan masyarakat menemukan dan membandingkan berbagai solusi keuangan dalam satu platform." path="/" />
       <div className="fixed top-0 left-0 z-40 bg-white">
         <Navbar />
       </div>

@@ -1,10 +1,12 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BadgeCheck, Building2, FileText, Info, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, FileText, Info, ShieldCheck } from "lucide-react";
 
 import Navbars from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
+import Seo from "../../Components/Seo";
 import { dummyPinjamanBank } from "../../../types/dummyPinjamanBank";
 import { FaqKta } from "../../Components/Legal/FAQ";
+import { toDescription } from "../../../utils/seo";
 
 const DetailPinjamanBank = () => {
   const navigate = useNavigate();
@@ -12,9 +14,12 @@ const DetailPinjamanBank = () => {
 
   const data = dummyPinjamanBank.find((item) => item.id === id);
 
+  // DATA TIDAK DITEMUKAN (jangan pakai data.xxx di blok ini)
   if (!data) {
     return (
       <div className="min-h-screen bg-gray-50 font-signika">
+        <Seo title="Pindar | Pinjaman Bank Tidak Ditemukan" description="Pinjaman bank yang kamu cari tidak ditemukan." path={`/pinjaman-bank/${id}`} noIndex />
+
         <Navbars />
 
         <div className="flex items-center justify-center h-[70vh] px-4">
@@ -36,8 +41,16 @@ const DetailPinjamanBank = () => {
     );
   }
 
+  // SEO (di bawah pengecekan, jadi data pasti ada)
+  const seoDescription = toDescription(
+    `Pinjaman ${data.namaBank} dari ${data.publisher}: ${data.detailPinjaman} Cek ${data.dokumenDibutuhkan.length} dokumen yang dibutuhkan dan ajukan online.`,
+    `Detail pinjaman ${data.namaBank}: informasi pinjaman dan dokumen yang dibutuhkan. Ajukan online sekarang.`
+  );
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-red-50 via-white to-white font-signika">
+      <Seo title={`Pindar | Pinjaman ${data.namaBank}: Info & Syarat Dokumen`} description={seoDescription} path={`/pinjaman-bank/${id}`} />
+
       <Navbars />
 
       {/* HERO */}
