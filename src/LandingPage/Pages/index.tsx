@@ -16,6 +16,8 @@ import VideoPindar from "../Components/Iklan/VideoPindar";
 import KprSection from "../Components/Kpr/KprSection";
 import ChatPindarFloating from "./ChatAIPindar/ChatPindarFloating";
 import Seo from "../Components/Seo";
+import PindarBankSection from "../Components/PindarBank/PindarBank";
+import PindarBankSectionDark, { PindarBankSectionLight } from "../Components/PindarBank/PindarBankTwo";
 
 const LandingPageUdin: React.FC = () => {
   return (
@@ -50,6 +52,9 @@ const LandingPageUdin: React.FC = () => {
           </div>
           <div>
             <RekomendasiMultifinance />
+          </div>
+          <div>
+            <PindarBankSectionDark />
           </div>
           <div>
             <RekomendasiCreditCard />
