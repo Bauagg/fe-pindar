@@ -6,6 +6,7 @@ export const STATUS: Record<StatusKey, { label: string; dot: string; badge: stri
   approved: { label: "Approved", dot: "bg-emerald-500", badge: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
   correction: { label: "Correction", dot: "bg-orange-500", badge: "bg-orange-50 text-orange-700 ring-orange-200" },
   rejected: { label: "Rejected", dot: "bg-red-500", badge: "bg-red-50 text-red-700 ring-red-200" },
+  aplikan: { label: "Aplikan", dot: "bg-purple-500", badge: "bg-purple-50 text-purple-700 ring-purple-200" },
 };
 
 export const SERVICES: Record<string, string> = {

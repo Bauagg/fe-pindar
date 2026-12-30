@@ -84,7 +84,8 @@ type DashboardData = {
 /* ------------------------------------------------------------------ */
 
 export const STATUS_CARDS = [
-  { key: "pending", label: "Menunggu diproses", icon: Clock, tone: "bg-amber-50 text-amber-600", color: "#f59e0b" },
+  { key: "pending", label: "Pending", icon: Clock, tone: "bg-amber-50 text-amber-600", color: "#f59e0b" },
+  { key: "aplikan", label: "Aplikan", icon: Info, tone: "bg-purple-50 text-purple-600", color: "#a855f7" },
   { key: "on_progress", label: "Sedang diproses", icon: Activity, tone: "bg-sky-50 text-sky-600", color: "#0ea5e9" },
   { key: "correction", label: "Koreksi", icon: NotebookPen, tone: "bg-orange-50 text-orange-600", color: "#f97316" },
   { key: "approved", label: "Disetujui", icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600", color: "#10b981" },
@@ -701,7 +702,7 @@ export default function Dashboard() {
             </section>
 
             {/* Ringkasan status */}
-            <section className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5" aria-label="Ringkasan status">
+            <section className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" aria-label="Ringkasan status">
               {STATUS_CARDS.map(({ key, label, icon: Icon, tone }) => (
                 <div key={key} className="rounded-2xl border border-gray-100 bg-white p-5">
                   <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${tone}`}>

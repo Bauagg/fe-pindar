@@ -137,7 +137,7 @@ export default function SummaryPage({ config }: { config: ModuleConfig }) {
         </section>
 
         {/* Ringkasan status */}
-        <section className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5" aria-label="Ringkasan status">
+        <section className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-6" aria-label="Ringkasan status">
           {STATUS_CARDS.map(({ key, label, icon: Icon, tone }) => (
             <div key={key} className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4">
               <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone}`}>

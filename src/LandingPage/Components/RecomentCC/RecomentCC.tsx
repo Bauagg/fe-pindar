@@ -29,7 +29,20 @@ interface ApiResponse {
 const getItemsByDevice = (width: number) => {
   if (width >= 1024) return 10; // desktop / laptop
   if (width >= 768) return 8; // tablet
-  return 6; // hp
+  return 6; // HP
+};
+
+// Mengacak urutan data kartu kredit (Fisher-Yates Shuffle)
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffled = [...array];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
 };
 
 const RekomendasiCreditCard = () => {
@@ -37,7 +50,8 @@ const RekomendasiCreditCard = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [itemsToShow, setItemsToShow] = useState<number>(6);
 
-  const limit = 10;
+  // Ambil 20 data kartu kredit dari API
+  const limit = 20;
   const page = 1;
 
   useEffect(() => {
@@ -47,7 +61,10 @@ const RekomendasiCreditCard = () => {
 
         const response = await axios.get<ApiResponse>(`${process.env.REACT_APP_API_BASE_URL}/api/credit-card/search?limit=${limit}&offset=${page}`);
 
-        setApps(response.data.data.creditCards);
+        // Acak seluruh 20 data kartu kredit dari API
+        const shuffledCreditCards = shuffleArray(response.data.data.creditCards);
+
+        setApps(shuffledCreditCards);
       } catch (error) {
         console.error("Failed fetch credit cards:", error);
       } finally {
@@ -58,13 +75,14 @@ const RekomendasiCreditCard = () => {
     fetchCreditCards();
   }, []);
 
-  // detect device resize
+  // Detect device resize
   useEffect(() => {
     const handleResize = () => {
       setItemsToShow(getItemsByDevice(window.innerWidth));
     };
 
-    handleResize(); // initial set
+    handleResize();
+
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);

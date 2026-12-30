@@ -1,4 +1,4 @@
-export type StatusKey = "pending" | "on_progress" | "correction" | "approved" | "rejected";
+export type StatusKey = "pending" | "on_progress" | "correction" | "approved" | "rejected" | "aplikan";
 export type FieldType = "text" | "textarea" | "number" | "date" | "file";
 
 export interface Role {

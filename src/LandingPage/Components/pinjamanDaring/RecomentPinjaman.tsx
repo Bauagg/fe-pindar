@@ -29,7 +29,20 @@ interface ApiResponse {
 const getItemsByDevice = (width: number) => {
   if (width >= 1024) return 10; // desktop / laptop
   if (width >= 768) return 8; // tablet
-  return 9; // hp
+  return 9; // HP
+};
+
+// Mengacak urutan data lender (Fisher-Yates Shuffle)
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffled = [...array];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
 };
 
 const RekomendasiApp = () => {
@@ -37,7 +50,7 @@ const RekomendasiApp = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [itemsToShow, setItemsToShow] = useState<number>(9);
 
-  const limit = 9;
+  const limit = 10;
   const page = 1;
 
   useEffect(() => {
@@ -47,7 +60,10 @@ const RekomendasiApp = () => {
 
         const response = await axios.get<ApiResponse>(`${process.env.REACT_APP_API_BASE_URL}/api/lender/list-pinned?limit=${limit}&offset=${page}`);
 
-        setApps(response.data.data.lenders);
+        // Acak data lender dari API sebelum ditampilkan
+        const shuffledLenders = shuffleArray(response.data.data.lenders);
+
+        setApps(shuffledLenders);
       } catch (error) {
         console.error("Failed fetch lenders:", error);
       } finally {
@@ -58,13 +74,14 @@ const RekomendasiApp = () => {
     fetchLenders();
   }, []);
 
-  // detect device resize
+  // Detect device resize
   useEffect(() => {
     const handleResize = () => {
       setItemsToShow(getItemsByDevice(window.innerWidth));
     };
 
-    handleResize(); // initial set
+    handleResize();
+
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
